@@ -11,7 +11,7 @@ This file is the living state; history lives in `logs/`. Plan and reasoning: `gl
 - **Data:** political 52 keyframes, 500 BCE to 2024; religion 29, trade routes 30, language 29, all 500 BCE to 1453 (read from the `year:` fields in each keyframe file). Past 1453 the overlays hold their 1453 map under moving borders, and the page does not say so (scout § 2, visitor-meets item 1).
 - **Version strings:** the title says v9.6.3; the body badge (`title-version` in `index.html`) says v9.7.0. `dynamic-atlas-v10.0.0-standalone.html` is `dynamic-atlas-v9.6.1-standalone.html` with its two "9.7.0" strings changed to "10.0.0" (diff: those two lines only); it is older content than v9.6.3 and the number is retired. Note: the v9.6.1 file itself carries "v9.7.0" in its title and badge.
 - **Duplicates:** `dynamic/` is `dynamic-atlas-v6/` file for file (`diff -rq` clean). 38 historical builds and `atlas-med-review.xlsx` ride every legacy deploy.
-- **Repo:** `Design-in-Product/atlas`, HEAD a9f31da ("chore: remove globe/, scripts/, .venv/ and add .gitignore"). No LICENSE or NOTICE file yet.
+- **Repo:** `Design-in-Product/atlas`. A2 and A4 landed as 6c95793 (fire check 6 of 6 OK for it, legacy build 09:05 PT); LICENSE and NOTICE.md the same morning.
 
 ## In flight: block A (footing)
 
@@ -21,7 +21,7 @@ This file is the living state; history lives in `logs/`. Plan and reasoning: `gl
 | A2 CLAUDE.md, handoff, log, fire check, drain rule | **drafted 2026-12-10**, this commit; the fire check ran once, 6 of 6 OK |
 | A3 Pages to the Actions artifact deploy with an exclude list; index symlink replaced | next: a workflow in `.github/workflows/pages.yml`, an exclude list, `wait_pages.py` adapted from the globe, a redirect test and a title read on the first push |
 | A4 roadmap brought to the built state | **drafted 2026-12-10**: one section at the top of `dynamic-atlas-roadmap.md`; nothing below it rewritten |
-| LICENSE (Apache-2.0) + NOTICE (Cliopatria CC BY 4.0) | the scout said "on ready, or sooner on your word"; "all of A can proceed" (12-10) reads as that word, unconfirmed by him in those terms. Tessera to name it when the files land |
+| LICENSE (Apache-2.0) + NOTICE (Cliopatria CC BY 4.0) | **done 2026-12-10** on xian's word ("license too", 09:19 PT): `LICENSE` is the Apache-2.0 text fetched from apache.org; `NOTICE.md` names Cliopatria (CC BY 4.0, read from the Zenodo record that morning), Natural Earth, the tile services and Leaflet |
 
 ## Decided, and by whom
 

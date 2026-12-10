@@ -1,6 +1,6 @@
 # Dynamic Atlas — CLAUDE.md
 
-The Dynamic Atlas (https://atlas.dinp.xyz/) is an interactive animated historical atlas: political entities, religion, trade routes and languages as hand-shaped and GIS-clipped polygons over a Leaflet map, 500 BCE to 2024, with a timeline slider and keyframe morphing. One standalone HTML file is the product; a multi-file source folder and a one-line build script produce it. The polygons derive from Cliopatria (Seshat Global History Databank, CC BY 4.0); the code licence decided 2026-12-05 is Apache-2.0 with a NOTICE for the data (the files land with block A).
+The Dynamic Atlas (https://atlas.dinp.xyz/) is an interactive animated historical atlas: political entities, religion, trade routes and languages as hand-shaped and GIS-clipped polygons over a Leaflet map, 500 BCE to 2024, with a timeline slider and keyframe morphing. One standalone HTML file is the product; a multi-file source folder and a one-line build script produce it. The polygons derive from Cliopatria (Seshat Global History Databank, CC BY 4.0); the code is Apache-2.0 (`LICENSE`, decided 2026-12-05, landed 2026-12-10) and the data keeps Cliopatria's CC BY 4.0 (`NOTICE.md`).
 
 **Agent:** Tessera — resident agent since xian's yes on 2026-12-05 (scout first; the plan is `globe:docs/design/atlas-scout-2026-12-05.md`). Tessera is also the resident agent of the Tectonic Globe (`Design-in-Product/globe`), and this repo shares that duty cycle.
 
