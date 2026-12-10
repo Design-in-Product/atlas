@@ -1,5 +1,16 @@
 # Dynamic Atlas — Project Roadmap & Session Log
 
+## Built state (2026-12-10, measured)
+
+What the repo and the site actually hold, read on 2026-12-10 (Tessera, scout report A4); the sections below it are intent and older notes and are left as written.
+
+- **The build carried is v9.6.3.** https://atlas.dinp.xyz/ serves `dynamic-atlas-v9.6.3-standalone.html` (5,113,902 bytes; title "Dynamic Atlas v9.6.3: Historical Map Viewer"; the body badge still says v9.7.0). `index.html` is a symlink to that file; GitHub Pages is the legacy build from `main` at `/`.
+- **v10.0.0 is retired as a number.** `dynamic-atlas-v10.0.0-standalone.html` is the v9.6.1 file with its version strings changed; its content is older than v9.6.3.
+- **Series 9 shipped political only.** The political layer has 52 keyframes, 500 BCE to 2024. Religion (29 keyframes), trade routes (30) and language (29) end at 1453; past that year each overlay holds its 1453 map under the moving borders. Phases 9.2 to 9.6 below are not built.
+- **Source and build.** The folder `dynamic-atlas-v8/` (stale name) is the v9.6.3 source; `bash build-standalone.sh 9.6.3` concatenates it into the standalone file. The five regional `*-entities.js` files and `analysis.txt` there are stale merge inputs the build does not read. `dynamic/` duplicates `dynamic-atlas-v6/`.
+- **Lossless proof.** The built file is byte for byte the tracked file (`cmp` clean; sha256 `030aa8a7dfe9bde7cf0b25f74ff57c892a6602d9de116ea3740ece07be65b046` on both). `scripts/fire_check.sh` re-proves it each fire, with the live page's status, byte count, title and the deploy for HEAD.
+- **History lives in `logs/` from now on** (`logs/YYYY-MM-DD-tessera-log.md`, one entry per fire or wake). The "Session Log" section below is the record to February 2025 (the commits since, through a9f31da on 2026-03-29, have no log) and is not extended. Current state: `docs/handoff-tessera-2026-12-10.md`; agent file: `CLAUDE.md`.
+
 ## What This Is
 
 An interactive animated historical atlas showing empires rising and falling across the Old World, from the Mediterranean to East Asia (~500 BCE – 1453 CE). Multiple data layers: political empires, religion, trade routes, languages. A long-held personal project idea — pitched to Macromedia/Encarta circa 1992, now finally buildable. Creative hobby project, no deadline.

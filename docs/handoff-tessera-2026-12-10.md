@@ -1,0 +1,55 @@
+# Handoff: Tessera — Dynamic Atlas, current state
+
+**Updated 2026-12-10** (09:00 PT, A2 drafted: CLAUDE.md, this handoff, the first log, `scripts/fire_check.sh`, the roadmap's built-state section; all six fire-check lines OK against a9f31da). A1 closed the same morning: no new source split was needed, the existing folder and script reproduce the live file byte for byte. xian released all of block A in chat.
+
+This file is the living state; history lives in `logs/`. Plan and reasoning: `globe:docs/design/atlas-scout-2026-12-05.md`.
+
+## What is built (measured 2026-12-10)
+
+- **Live page:** https://atlas.dinp.xyz/ answers 200 and serves `dynamic-atlas-v9.6.3-standalone.html`, 5,113,902 bytes, `<title>` "Dynamic Atlas v9.6.3: Historical Map Viewer". `index.html` is a symlink to that file. GitHub Pages is the legacy build from `main` at `/`; `pages/builds/latest` is `built` for a9f31da, which is HEAD and origin/main.
+- **Source:** `dynamic-atlas-v8/` (the name is stale; it is the v9.6.3 source) plus `bash build-standalone.sh 9.6.3` emits a file `cmp` finds identical to the tracked v9.6.3 (sha256 `030aa8a7dfe9bde7cf0b25f74ff57c892a6602d9de116ea3740ece07be65b046` on both). Hinge: `keyframes.js` is one 2.55 MB line with no trailing newline; the script's `echo ""` after it supplies the only newline there. Five regional `*-entities.js` files and `analysis.txt` in the folder are stale merge inputs the build does not read.
+- **Data:** political 52 keyframes, 500 BCE to 2024; religion 29, trade routes 30, language 29, all 500 BCE to 1453 (read from the `year:` fields in each keyframe file). Past 1453 the overlays hold their 1453 map under moving borders, and the page does not say so (scout § 2, visitor-meets item 1).
+- **Version strings:** the title says v9.6.3; the body badge (`title-version` in `index.html`) says v9.7.0. `dynamic-atlas-v10.0.0-standalone.html` is `dynamic-atlas-v9.6.1-standalone.html` with its two "9.7.0" strings changed to "10.0.0" (diff: those two lines only); it is older content than v9.6.3 and the number is retired. Note: the v9.6.1 file itself carries "v9.7.0" in its title and badge.
+- **Duplicates:** `dynamic/` is `dynamic-atlas-v6/` file for file (`diff -rq` clean). 38 historical builds and `atlas-med-review.xlsx` ride every legacy deploy.
+- **Repo:** `Design-in-Product/atlas`, HEAD a9f31da ("chore: remove globe/, scripts/, .venv/ and add .gitignore"). No LICENSE or NOTICE file yet.
+
+## In flight: block A (footing)
+
+| item | state |
+|---|---|
+| A1 source split, byte-for-byte build | **done 2026-12-10**: not needed; existing folder + script reproduce the live file |
+| A2 CLAUDE.md, handoff, log, fire check, drain rule | **drafted 2026-12-10**, this commit; the fire check ran once, 6 of 6 OK |
+| A3 Pages to the Actions artifact deploy with an exclude list; index symlink replaced | next: a workflow in `.github/workflows/pages.yml`, an exclude list, `wait_pages.py` adapted from the globe, a redirect test and a title read on the first push |
+| A4 roadmap brought to the built state | **drafted 2026-12-10**: one section at the top of `dynamic-atlas-roadmap.md`; nothing below it rewritten |
+| LICENSE (Apache-2.0) + NOTICE (Cliopatria CC BY 4.0) | the scout said "on ready, or sooner on your word"; "all of A can proceed" (12-10) reads as that word, unconfirmed by him in those terms. Tessera to name it when the files land |
+
+## Decided, and by whom
+
+- **2026-12-05, xian via Janus:** licence Apache-2.0 for the code, with a NOTICE that the polygons derive from Cliopatria (CC BY 4.0, read from the Zenodo record).
+- **2026-12-05, xian:** Tessera takes the atlas as a second repo, scout first; nothing changes until we compare notes.
+- **2026-12-10, xian in chat:** "the Atlas plan looks good; the early parts can proceed; the experience and the architecture and technical design need further discussion." Then: "yes all of (A) can proceed and let's revise next steps once those are done." "Yes to linkable moments. Globe should get them too fwiw" (B2 on both; Explore got its hash the same day). "Honest data first" but the whole modelling and animating paradigm is up for review. The architecture gets its own conversation. He has his own observations on the experience to bring.
+- **Tessera, 2026-12-10:** v9.6.3 is the carried build; v10.0.0 is retired as a number (it is older content). This is the scout's decision 2 read with the measurement above; xian can overrule it with what v10 meant.
+
+## Open
+
+- **Next steps after A:** revised with xian once A is done (his words). B1 (say when an overlay's data ends), B2 (the hash moment, `#t=1071CE` / `#t=500BCE` plus `&layers=`), C and D stay as proposals until then.
+- **The experience, the paradigm, the architecture:** three conversations, his scheduling. Nothing autonomous there.
+- **Block E (rewrites and deletions):** the 1.3 GB history, the 38 builds, the weather sketch sharing the repo, the `dynamic/` duplicate. His word.
+- **Overlays past 1453:** hold with a visible "data ends 1453" or fade out (scout decision 4). Not asked yet.
+- **Mail routing:** the atlas has no `docs/mail/`; mail about it goes through the globe's inbox. A dispatch routing row before anything changes.
+- **Version strings:** should the badge say v9.6.3 (one string in `index.html`), and does a change there break byte equality with the tracked file by design? To settle at A3 when the index becomes a build step.
+
+## Pointers (files that must exist)
+
+| file | what |
+|---|---|
+| `CLAUDE.md` | the agent file: session start, rules, paths, publishing, duty cycle |
+| `docs/handoff-tessera-2026-12-10.md` | this file |
+| `logs/2026-12-10-tessera-log.md` | the first atlas log; one entry per fire or wake from here on |
+| `scripts/fire_check.sh` | the per-fire health check, six lines, exit 0 only when all OK |
+| `dynamic-atlas-roadmap.md` | the roadmap, with "Built state (2026-12-10, measured)" at the top |
+| `build-standalone.sh`, `dynamic-atlas-v8/` | the build and its source |
+| `dynamic-atlas-v9.6.3-standalone.html`, `index.html` | the served build and the symlink to it |
+| `CNAME` | atlas.dinp.xyz |
+| `globe:docs/design/atlas-scout-2026-12-05.md` | the scout report and plan (in the globe repo) |
+| `globe:scripts/wait_pages.py`, `globe:.github/workflows/pages.yml` | the patterns A3 adapts |
