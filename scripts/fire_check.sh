@@ -30,17 +30,16 @@ fails=0; checks=0
 ok()    { checks=$((checks+1)); echo "OK $*"; }
 notok() { checks=$((checks+1)); fails=$((fails+1)); echo "NOT OK $*"; }
 
-# A caller-supplied scratch folder is the caller's to clean (an unattended
-# fire reads it back from the scratchpad); only a folder this script made
-# with mktemp is removed, and only when FIRE_CHECK_KEEP is not 1.
-made=0
+# The script removes the folder IT made at exit (the per-run subfolder under a
+# caller-supplied scratch path, or its own mktemp dir), never a folder it did
+# not create, and keeps it when FIRE_CHECK_KEEP=1. Pard 2026-12-10: a copy of
+# the source left behind per run is ~10 MB a fire, 208 MB by the first noon.
 if [ -n "${FIRE_CHECK_SCRATCH:-}" ]; then
   SCRATCH="$FIRE_CHECK_SCRATCH/fire-check-$$"; mkdir -p "$SCRATCH" || { echo "NOT OK scratch: cannot create $SCRATCH"; exit 1; }
 else
   SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/atlas-fire-check.XXXXXX") || { echo "NOT OK scratch: mktemp failed"; exit 1; }
-  made=1
 fi
-cleanup() { [ "$made" = 1 ] && [ "${FIRE_CHECK_KEEP:-0}" != 1 ] && rm -r "$SCRATCH"; return 0; }
+cleanup() { [ "${FIRE_CHECK_KEEP:-0}" != 1 ] && rm -r "$SCRATCH"; return 0; }
 trap cleanup EXIT
 
 echo "atlas fire check $(TZ=America/Los_Angeles date '+%F %T %Z') in $(pwd)"

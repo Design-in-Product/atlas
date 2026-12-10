@@ -41,3 +41,9 @@ Block A is complete: A1 proven, A2 and A4 (6c95793), the licence (8dabb4b), A3 (
 Sync: ff to efe5ef6 (own). Fire check all six OK (deployment 8448903031 success). No mail about the atlas in the globe inbox. Brief 12-10 (Klatch): a proof timeout is a ceiling, not a measurement; `scripts/wait_pages.py` default 720 s, the same edit as the globe's (natural completions on the retry path measured there up to 525 s; this repo's first deploys were 86 s and 22 s). No path filter on `pages.yml`, so the stage's exclusion-list gate runs on every push (brief 12-10, Piper Morgan).
 
 **Drain:** commit, push, proof. Deferred with blockers: the revised next steps (blocker: xian's observations on the experience); everything after (blocker: that revision); block E (blocker: his word).
+
+## 11:19 PT — mail wake (Pard, via the globe inbox): the fire check now removes its own per-run folder
+
+Pard's memo to the globe (assemble_clip.py left 7.7 GB of frame folders in `$TMPDIR`) has the same shape here: `scripts/fire_check.sh` kept a per-run copy of the source and the rebuilt file under the caller's scratch folder, about 10 MB a fire. It now removes the subfolder it made at exit (never a folder it did not create; `FIRE_CHECK_KEEP=1` keeps it). Proved: a run against a fresh scratch folder left 0 subfolders. The old copies on Amber are in a scratch folder my seat is refused to bulk-delete; they are in the paste for xian's console with the globe's.
+
+**Drain:** commit, push, proof. Deferred with blockers: as the 10:22 entry.
