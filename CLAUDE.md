@@ -20,17 +20,18 @@ The Dynamic Atlas (https://atlas.dinp.xyz/) is an interactive animated historica
 
 - `dynamic-atlas-v8/` — **the source of the live build.** The folder name is stale: it holds the v9.6.3 source (`keyframes.js`, `transitions.js`, `religion-keyframes.js`, `trade-route-keyframes.js`, `language-keyframes.js`, `main.js`, `renderer.js`, `morphing.js`, `timeline.js`, `controls.js`, `styles.css`, `index.html`). The five `*-entities.js` files and `analysis.txt` there are stale merge inputs the build does not read.
 - `build-standalone.sh` — `bash build-standalone.sh 9.6.3` concatenates the folder into `dynamic-atlas-v9.6.3-standalone.html`, byte for byte the live file (proved 2026-12-10; the fire check re-proves it each fire). The version argument writes the `<title>`; the body badge is a string in `index.html`.
-- `dynamic-atlas-v9.6.3-standalone.html` — the build the site serves (5,113,902 bytes). `index.html` is a symlink to it today; A3 replaces the symlink with a real file or a build step.
+- `dynamic-atlas-v9.6.3-standalone.html` — the build the site serves (5,113,902 bytes). `index.html` is a symlink to it in the tree; the stage materialises it as a real file in the upload (A3).
 - `dynamic-atlas-v*.html`, `dynamic-atlas-v*/`, `dynamic/` — 38 earlier builds and three earlier source folders (`dynamic/` duplicates `dynamic-atlas-v6/`). History, kept until xian's word on block E; not inputs. `dynamic-atlas-v10.0.0-standalone.html` is older content than v9.6.3 (v9.6.1 with its version strings changed) and is retired as a number.
 - `dynamic-atlas-roadmap.md` — the roadmap; its first section is the measured built state (A4). `series-9-scope.md`, `language-layer-plan.md`, `religion-layer-sketch.md`, `ui-refactor-plan.md` — xian's design notes.
 - `docs/handoff-tessera-<date>.md` — the living handoff (current: `docs/handoff-tessera-2026-12-10.md`).
 - `logs/YYYY-MM-DD-tessera-log.md` — one entry per fire or wake, `## HH:MM PT — title`, each ending in a `**Drain:**` line. The project's history lives here from 2026-12-10 on, not in the roadmap.
+- `scripts/stage_pages.sh`, `.pages-exclude`, `scripts/wait_pages.py` — the upload, its exclusion list, the deploy proof (A3).
 - `scripts/fire_check.sh` — the per-fire health check: origin/main equals HEAD; the live page answers 200 with the tracked file's byte count and `<title>`; the source rebuilds the tracked file byte for byte; Pages reports built or deployed for HEAD; the tree is unchanged by the checks. Exit 0 only when all pass.
 - `CNAME` — `atlas.dinp.xyz`.
 
 ## Publishing
 
-GitHub Pages, **legacy build from `main` at `/`** today (`build_type: legacy`): every push ships the whole tree, 38 historical builds and the review spreadsheet included. A3 moves it to the Actions artifact deploy with an exclude list, the way the globe moved on 2026-10-09; `scripts/fire_check.sh` reads the build type each fire and asks the right API, so the switch needs no script edit. A push is not a deploy: the fire check's deploy line ("built for <sha> = HEAD", or the github-pages deployment for the sha) is the proof, and the globe's `scripts/wait_pages.py` is the pattern for blocking on it.
+GitHub Pages as the **Actions artifact deploy** since 2026-12-10 (A3; `build_type: workflow`, `.github/workflows/pages.yml`): the tracked files minus `.pages-exclude` are staged by `scripts/stage_pages.sh` with `index.html` materialised from its symlink and gated byte for byte against the carried build, the runner proves the source rebuilds that build, and each push registers a github-pages deployment for its sha. `scripts/wait_pages.py --sha <sha>` blocks until that deployment succeeds (the proof each fire quotes); `scripts/fire_check.sh` reads the build type and asks the right API. The 38 historical builds still ship (old links answer; dropping them is block E); the source folders, their duplicate and the review spreadsheet do not. Revert is one API call (in the workflow's header comment); the site keeps serving the last deployment meanwhile.
 
 ## Duty Cycle
 
