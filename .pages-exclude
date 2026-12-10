@@ -1,0 +1,14 @@
+# Tracked paths NOT uploaded to GitHub Pages. Read by scripts/stage_pages.sh;
+# every entry must match a tracked file (a stale line refuses the stage).
+# A3 of the atlas scout report (2026-12-10). What is excluded is what no page
+# links and no visitor opens: the source folders (the build reads them on a
+# machine, not on the site), their duplicate, and the review spreadsheet.
+# The 38 historical standalone builds STAY in the upload for now: each one
+# answered 200 on 2026-12-10 and old links to them may be in the wild; whether
+# they leave the tree is block E, xian's word. Dropping them later is one line
+# per build here, no URL of the live page changes.
+dynamic-atlas-v6/
+dynamic-atlas-v7/
+dynamic-atlas-v8/
+dynamic/
+atlas-med-review.xlsx
