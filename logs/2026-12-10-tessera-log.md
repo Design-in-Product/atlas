@@ -35,3 +35,9 @@ Measured after the push: `wait_pages.py` deployed (workflow) for 60adeca in 86 s
 Block A is complete: A1 proven, A2 and A4 (6c95793), the licence (8dabb4b), A3 (60adeca). CLAUDE.md and the handoff say so.
 
 **Drain:** commit, push, deploy proof and fire check on this sha. Deferred with blockers: the revised next steps (blocker: xian's observations on the experience, his words "revise once A is done"); B1, B2, the badge fix, C (blocker: that revision); block E (blocker: his word); the three conversations (blocker: his scheduling); mail routing (blocker: a dispatch row).
+
+## 10:25 PT — 10:22 fire: all six checks OK for efe5ef6; wait_pages.py timeout raised with the globe's
+
+Sync: ff to efe5ef6 (own). Fire check all six OK (deployment 8448903031 success). No mail about the atlas in the globe inbox. Brief 12-10 (Klatch): a proof timeout is a ceiling, not a measurement; `scripts/wait_pages.py` default 720 s, the same edit as the globe's (natural completions on the retry path measured there up to 525 s; this repo's first deploys were 86 s and 22 s). No path filter on `pages.yml`, so the stage's exclusion-list gate runs on every push (brief 12-10, Piper Morgan).
+
+**Drain:** commit, push, proof. Deferred with blockers: the revised next steps (blocker: xian's observations on the experience); everything after (blocker: that revision); block E (blocker: his word).

@@ -69,7 +69,7 @@ def workflow(want):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sha", default=None, help="default: origin/main")
-    ap.add_argument("--timeout", type=int, default=480)
+    ap.add_argument("--timeout", type=int, default=720)
     ap.add_argument("--every", type=int, default=10)
     a = ap.parse_args()
     # the deployments API matches the full sha only; expand a short one
@@ -90,7 +90,9 @@ def main():
         if state == "err":
             print(f"pages: {msg} for {want[:7]}", file=sys.stderr); return 1
         if time.time() - t0 > a.timeout:
-            print(f"pages: TIMEOUT after {a.timeout}s [{mode}] — {msg}, wanted {want[:7]}",
+            # brief 12-10 (Klatch unit-602): this number is a ceiling, not a duration.
+            # The deploy may still finish; re-arm and read the run, never derive a budget from it.
+            print(f"pages: TIMEOUT — still {msg} at {a.timeout}s [{mode}] (a ceiling, not a measurement), wanted {want[:7]}",
                   file=sys.stderr); return 2
         time.sleep(a.every)
 
