@@ -24,7 +24,9 @@
 set -u
 REPO="Design-in-Product/atlas"
 SITE="https://atlas.dinp.xyz/"
-cd "$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "NOT OK repo: not inside a git checkout"; echo "SUMMARY: 1 NOT OK of 1 (did not run)"; exit 1; }
+# The repo is the one this script lives in, not the caller's cwd: run from the globe
+# checkout on 2026-12-13 it read globe's tree and reported 4 NOT OK of 6 for a globe sha.
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && git rev-parse --show-toplevel 2>/dev/null)" || { echo "NOT OK repo: the script is not inside a git checkout"; echo "SUMMARY: 1 NOT OK of 1 (did not run)"; exit 1; }
 
 fails=0; checks=0
 ok()    { checks=$((checks+1)); echo "OK $*"; }
