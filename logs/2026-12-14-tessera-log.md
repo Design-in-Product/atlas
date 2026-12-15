@@ -12,3 +12,9 @@ xian, in chat: C1 "all sounds good", B2 "yes let's get that started", B1 "sounds
 The preview, once this deploys: https://atlas.dinp.xyz/dynamic-atlas-v9.6.4-standalone.html#t=1600CE&layers=political,religion and the same with `&ends=fade`. The index moves to 9.6.4 on xian's "ship". Handoff header, Open and Pointers updated; CLAUDE.md names moment.js and BUILD_VERSION.
 
 Drain: all three go's done in this commit; push, deploy proof, fire check and the URL probe follow in the same wake. Deferred with blockers: moving the index to 9.6.4 (blocker: xian's word after he has looked); decision 4 hold vs fade (blocker: his comparison, his data-set question); C2, C3, D (blocker: the experience and architecture conversations); E (blocker: his word).
+
+## 17:09 PST — the first staged push failed its deploy: the Pages workflow's proof step kept the index-derived version; fixed to the BUILD_VERSION rule
+
+`wait_pages.py`: deployment 8553834145 for 7c02faf is 'failure'; the run's log says "Prove the source rebuilds the carried build byte for byte" built 9.6.3 from the moved source and found it differing at byte 5047 (the new CSS rule). The workflow carried its own copy of the rule I changed in the fire check this evening, and I changed only one. The live site kept serving the last deployment throughout (index 200, 5,113,902 bytes; the preview URL answered 404). Fixed: the step reads BUILD_VERSION first, exactly as the fire check does, compares to that build and reports which file the index carries; a comment in both places says to change them together. The fire check before this commit: 5 OK of 6, the deploy line the only failure, the build line OK with "(staged: the index still carries dynamic-atlas-v9.6.3-standalone.html)".
+
+Drain: the fix in this commit; push, proof, URL probe and fire check follow in the same wake. Deferrals as in the entry above.

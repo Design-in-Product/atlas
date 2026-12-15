@@ -100,6 +100,8 @@ fi
 # (the build the source produces now; since 2026-12-14 it can run ahead of the
 # index while a build is staged as a preview), else from the target's name.
 # The live-page check above still holds the index to ITS tracked file.
+# The Pages workflow's proof step carries the same rule; change both together
+# (2026-12-14: the workflow kept the old rule and the first staged push failed).
 ver=$(tr -d '[:space:]' < BUILD_VERSION 2>/dev/null || true)
 [ -n "$ver" ] || ver=$(printf '%s' "$target" | sed -n 's/^dynamic-atlas-v\(.*\)-standalone\.html$/\1/p')
 src_target="dynamic-atlas-v${ver}-standalone.html"

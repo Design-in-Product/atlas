@@ -41,12 +41,18 @@ jobs:
       - name: Prove the source rebuilds the carried build byte for byte
         run: |
           set -euo pipefail
+          # The version the source produces: BUILD_VERSION (since 2026-12-14 it can
+          # run ahead of the index while a build is staged as a preview), else the
+          # index target. Same rule as scripts/fire_check.sh; change both together.
           target=$(readlink index.html || echo index.html)
-          ver=$(printf '%s' "$target" | sed -n 's/^dynamic-atlas-v\(.*\)-standalone\.html$/\1/p')
-          [ -n "$ver" ] || { echo "cannot derive a version from '$target'"; exit 1; }
+          ver=$(tr -d '[:space:]' < BUILD_VERSION 2>/dev/null || true)
+          [ -n "$ver" ] || ver=$(printf '%s' "$target" | sed -n 's/^dynamic-atlas-v\(.*\)-standalone\.html$/\1/p')
+          [ -n "$ver" ] || { echo "cannot derive a version from BUILD_VERSION or '$target'"; exit 1; }
+          src_target="dynamic-atlas-v${ver}-standalone.html"
+          [ -f "$src_target" ] || { echo "BUILD_VERSION says $ver but $src_target is not in the tree"; exit 1; }
           mkdir -p /tmp/rebuild && cp -R dynamic-atlas-v8 build-standalone.sh /tmp/rebuild/
           (cd /tmp/rebuild && bash build-standalone.sh "$ver" >/dev/null)
-          cmp "/tmp/rebuild/dynamic-atlas-v${ver}-standalone.html" "$target" && echo "source rebuilds $target byte for byte"
+          cmp "/tmp/rebuild/dynamic-atlas-v${ver}-standalone.html" "$src_target" && echo "source rebuilds $src_target byte for byte (index carries $target)"
       - name: Stage the site (tracked files minus .pages-exclude, index materialised and gated)
         run: bash scripts/stage_pages.sh _site
       # The artifact is named per ATTEMPT (the globe's 2026-11-13 lesson): a
