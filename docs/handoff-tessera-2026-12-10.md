@@ -1,6 +1,6 @@
 # Handoff: Tessera — Dynamic Atlas, current state
 
-**Updated 2026-12-10** (09:36 PT: **block A is complete** — A1 proven, A2 and A4 pushed (6c95793), the licence (8dabb4b), A3 the artifact deploy (60adeca), each with the fire check 6 of 6; next steps are revised with xian, his observations on the experience first. Earlier, 09:00 PT, A2 drafted: CLAUDE.md, this handoff, the first log, `scripts/fire_check.sh`, the roadmap's built-state section; all six fire-check lines OK against a9f31da). A1 closed the same morning: no new source split was needed, the existing folder and script reproduce the live file byte for byte. xian released all of block A in chat.
+**Updated 2026-12-14** (xian's go in chat on C1, B2 and B1: the Series 9 ledger is written (`docs/series-9-ledger-2026-12-14.md`, measured from the keyframe files); the hash moment and the data-ends note, both ways, are built into `dynamic-atlas-v8/moment.js` and staged as **v9.6.4 at its own root URL**, index still on 9.6.3 until he has looked; `BUILD_VERSION` names the build the source produces and the fire check proves that one; the badge now follows the version. 12-10, 09:36 PT: **block A is complete** — A1 proven, A2 and A4 pushed (6c95793), the licence (8dabb4b), A3 the artifact deploy (60adeca), each with the fire check 6 of 6; next steps are revised with xian, his observations on the experience first. Earlier, 09:00 PT, A2 drafted: CLAUDE.md, this handoff, the first log, `scripts/fire_check.sh`, the roadmap's built-state section; all six fire-check lines OK against a9f31da). A1 closed the same morning: no new source split was needed, the existing folder and script reproduce the live file byte for byte. xian released all of block A in chat.
 
 This file is the living state; history lives in `logs/`. Plan and reasoning: `globe:docs/design/atlas-scout-2026-12-05.md`.
 
@@ -32,12 +32,12 @@ This file is the living state; history lives in `logs/`. Plan and reasoning: `gl
 
 ## Open
 
-- **Next steps after A (A is done):** revised with xian, his own observations on the experience first (his words, 12-10). B1 (say when an overlay's data ends), B2 (the hash moment, `#t=1071CE` / `#t=500BCE` plus `&layers=`), C and D stay as proposals until then.
+- **Next steps after A:** xian's go 2026-12-14 on C1 (done: the ledger), B2 and B1 (built, staged as v9.6.4: `https://atlas.dinp.xyz/dynamic-atlas-v9.6.4-standalone.html#t=1600CE&layers=political,religion`, add `&ends=fade` for the other way). The index moves to 9.6.4 on his word ("ship"). C2, C3 and D wait for the experience and architecture conversations (scout § 5 agenda).
 - **The experience, the paradigm, the architecture:** three conversations, his scheduling. Nothing autonomous there.
 - **Block E (rewrites and deletions):** the 1.3 GB history, the 38 builds, the weather sketch sharing the repo, the `dynamic/` duplicate. His word.
-- **Overlays past 1453:** hold with a visible "data ends 1453" or fade out (scout decision 4). Not asked yet.
+- **Overlays past 1453 (scout decision 4):** both ways staged in v9.6.4 (`&ends=hold`, the default, or `&ends=fade`, gone by 1555); xian compares them on screen, then decides; his 12-14 words: hold for now, until the data-set extension question is settled.
 - **Mail routing:** the atlas has no `docs/mail/`; mail about it goes through the globe's inbox. A dispatch routing row before anything changes.
-- **Version strings:** the badge says v9.7.0, the title v9.6.3. Fixing the badge is one string in the source plus a rebuilt standalone file committed beside it (the runner proves the pair agree); a small first change for the revised next steps.
+- **Version strings:** fixed in the source 12-14 (`__VERSION__` placeholder, the build writes it); v9.6.4 says 9.6.4 in title and badge. The live 9.6.3 file keeps its v9.7.0 badge until the index moves.
 
 ## Pointers (files that must exist)
 
@@ -49,7 +49,9 @@ This file is the living state; history lives in `logs/`. Plan and reasoning: `gl
 | `scripts/fire_check.sh` | the per-fire health check, six lines, exit 0 only when all OK |
 | `.github/workflows/pages.yml`, `.pages-exclude`, `scripts/stage_pages.sh`, `scripts/wait_pages.py` | the deploy (A3), its exclusion list, the stage, the proof |
 | `dynamic-atlas-roadmap.md` | the roadmap, with "Built state (2026-12-10, measured)" at the top |
-| `build-standalone.sh`, `dynamic-atlas-v8/` | the build and its source |
+| `build-standalone.sh`, `BUILD_VERSION`, `dynamic-atlas-v8/`, `dynamic-atlas-v8/moment.js` | the build, the version it produces, its source, and the 12-14 file (hash moment, data-ends note) |
+| `dynamic-atlas-v9.6.4-standalone.html` | the staged build (B1 + B2), served at its root URL; not the index until xian's word |
+| `docs/series-9-ledger-2026-12-14.md` | C1: the Series 9 phases against the build, measured |
 | `dynamic-atlas-v9.6.3-standalone.html`, `index.html` | the served build and the symlink to it |
 | `CNAME` | atlas.dinp.xyz |
 | `globe:docs/design/atlas-scout-2026-12-05.md` | the scout report and plan (in the globe repo) |
