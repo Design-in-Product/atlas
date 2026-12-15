@@ -18,3 +18,9 @@ Drain: all three go's done in this commit; push, deploy proof, fire check and th
 `wait_pages.py`: deployment 8553834145 for 7c02faf is 'failure'; the run's log says "Prove the source rebuilds the carried build byte for byte" built 9.6.3 from the moved source and found it differing at byte 5047 (the new CSS rule). The workflow carried its own copy of the rule I changed in the fire check this evening, and I changed only one. The live site kept serving the last deployment throughout (index 200, 5,113,902 bytes; the preview URL answered 404). Fixed: the step reads BUILD_VERSION first, exactly as the fire check does, compares to that build and reports which file the index carries; a comment in both places says to change them together. The fire check before this commit: 5 OK of 6, the deploy line the only failure, the build line OK with "(staged: the index still carries dynamic-atlas-v9.6.3-standalone.html)".
 
 Drain: the fix in this commit; push, proof, URL probe and fire check follow in the same wake. Deferrals as in the entry above.
+
+## 17:10 PST — closed: 0d2ce8c deployed (workflow) in 53 s; the preview URL answers 200 with 5,122,389 bytes, byte-identical to the tracked v9.6.4; index still 9.6.3; fire check all 6 OK
+
+`wait_pages.py`: 0d2ce8c deployed in 53 s. https://atlas.dinp.xyz/dynamic-atlas-v9.6.4-standalone.html answers 200, 5,122,389 bytes, `cmp` equal to the tracked file; https://atlas.dinp.xyz/ still 200 at 5,113,902 bytes (9.6.3). Fire check: all 6 OK for 0d2ce8c, the build line reading "(staged: the index still carries dynamic-atlas-v9.6.3-standalone.html)". The proof of this closing commit is read at the next fire.
+
+Drain: closed. Deferred with blockers: the index to 9.6.4 (blocker: xian's look and "ship"); decision 4 (blocker: his comparison); C2, C3, D (blocker: the conversations); E (blocker: his word).
