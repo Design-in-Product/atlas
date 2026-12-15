@@ -94,38 +94,11 @@ else
 fi
 
 # ---- d. the source rebuilds the tracked file byte for byte -------------
-# build-standalone.sh writes dynamic-atlas-v<version>-standalone.html in the
-# current directory from ./dynamic-atlas-v8, so it runs in a scratch copy of
-# the source folder, never in the tree. The version comes from BUILD_VERSION
-# (the build the source produces now; since 2026-12-14 it can run ahead of the
-# index while a build is staged as a preview), else from the target's name.
-# The live-page check above still holds the index to ITS tracked file.
-# The Pages workflow's proof step carries the same rule; change both together
-# (2026-12-14: the workflow kept the old rule and the first staged push failed).
-ver=$(tr -d '[:space:]' < BUILD_VERSION 2>/dev/null || true)
-[ -n "$ver" ] || ver=$(printf '%s' "$target" | sed -n 's/^dynamic-atlas-v\(.*\)-standalone\.html$/\1/p')
-src_target="dynamic-atlas-v${ver}-standalone.html"
-if [ -z "$ver" ]; then
-  notok "build: cannot derive a version from BUILD_VERSION or '$target' (expected dynamic-atlas-v<ver>-standalone.html)"
-elif ! git ls-files --error-unmatch "$src_target" >/dev/null 2>&1; then
-  notok "build: BUILD_VERSION says $ver but $src_target is not a tracked file"
-elif [ ! -f build-standalone.sh ] || [ ! -d dynamic-atlas-v8 ]; then
-  notok "build: build-standalone.sh or dynamic-atlas-v8/ is missing"
-else
-  bd="$SCRATCH/build"; mkdir -p "$bd"
-  if cp -R dynamic-atlas-v8 "$bd/" && cp build-standalone.sh "$bd/" && { [ ! -f BUILD_VERSION ] || cp BUILD_VERSION "$bd/"; } \
-     && (cd "$bd" && bash build-standalone.sh "$ver" >"$bd/build.log" 2>&1); then
-    built="$bd/dynamic-atlas-v${ver}-standalone.html"
-    if cmp -s "$built" "$src_target"; then
-      staged=""; [ "$src_target" != "$target" ] && staged=" (staged: the index still carries $target)"
-      ok "build: bash build-standalone.sh $ver reproduces $src_target byte for byte ($(wc -c < "$src_target" | tr -d ' ') bytes; sha256 $(shasum -a 256 "$src_target" | cut -c1-12)...)$staged"
-    else
-      notok "build: bash build-standalone.sh $ver differs from $src_target: $(cmp "$built" "$src_target" 2>&1 | head -1)"
-    fi
-  else
-    notok "build: build-standalone.sh $ver failed in scratch: $(tail -1 "$bd/build.log" 2>/dev/null)"
-  fi
-fi
+# The rule lives in scripts/prove_build.sh, shared with the Pages workflow's
+# proof step (one mechanism since 2026-12-15; two copies until then, and on
+# 12-14 the copy the runner had was stale and the first staged push failed).
+# It builds in scratch, never in the tree, and prints the proof or the failure.
+if msg=$(bash scripts/prove_build.sh "$SCRATCH/build" 2>&1); then ok "build: $msg"; else notok "build: $msg"; fi
 
 # ---- e. deployed for THIS sha ------------------------------------------
 # Reads the repo's build_type each fire so the A3 switch (legacy -> Actions
