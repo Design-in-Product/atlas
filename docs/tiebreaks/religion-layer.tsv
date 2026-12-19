@@ -1,0 +1,10 @@
+# Implied pairwise priorities in the religion layer's hand-labelled `tradition`
+# column (religion-layer-sketch.md; data dynamic-atlas-v8/religion-keyframes.js).
+# The stated rule is "majority/dominant tradition per region" (sketch line 5),
+# which hides two criteria: the RULING power's religion and the POPULATION
+# majority. One overlap decision is recorded (sketch line 155, Egypt 680 CE,
+# majority Coptic under Muslim rule, labelled SUNNI). Add a line for every
+# overlap row decided from now on; run scripts/tiebreak_cycle.py on this file
+# before publishing a change to the column. Criteria names: ruling, population.
+row_id	criterion_won	criterion_lost	source
+680-egypt	ruling	population	religion-layer-sketch.md:155

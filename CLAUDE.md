@@ -27,6 +27,7 @@ The Dynamic Atlas (https://atlas.dinp.xyz/) is an interactive animated historica
 - `logs/YYYY-MM-DD-tessera-log.md` — one entry per fire or wake, `## HH:MM PT — title`, each ending in a `**Drain:**` line. The project's history lives here from 2026-12-10 on, not in the roadmap.
 - `scripts/stage_pages.sh`, `.pages-exclude`, `scripts/wait_pages.py` — the upload, its exclusion list, the deploy proof (A3).
 - `scripts/fire_check.sh` — the per-fire health check: origin/main equals HEAD; the live page answers 200 with the tracked file's byte count and `<title>`; the source rebuilds the tracked file byte for byte; Pages reports built or deployed for HEAD; the tree is unchanged by the checks. Exit 0 only when all pass.
+- `scripts/tiebreak_cycle.py` — before publishing a change to a hand-labelled column (the religion layer's `tradition`, a future `tier`), record each overlap row's implied priority in `docs/tiebreaks/<column>.tsv` and run the script on it: a cycle means no single rule reproduces the column (brief 12-19). `--self-test` proves it can say no.
 - `CNAME` — `atlas.dinp.xyz`.
 
 ## Publishing
