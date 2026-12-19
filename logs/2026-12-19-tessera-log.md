@@ -9,3 +9,9 @@
 - Docs: roadmap built-state note dated 12-19; handoff header and a pointers row; CLAUDE.md pointer.
 
 Drain: this commit pushed; `scripts/wait_pages.py` on it and the fire check follow in this wake. Deferred with blockers: the index to 9.6.4 (blocker: xian's look at the staged preview and his word "ship"); decision 4 hold vs fade (blocker: his word); C2, C3, D and block E (blocker: the conversations and his word); recording the religion layer's other overlap rows (blocker: none are written down anywhere I can read; each future labelling adds its line).
+
+## 10:30 PST — closed: b58941f deployed in 11 s, fire check 6 of 6
+
+- `scripts/wait_pages.py`: b58941f deployed (workflow) in 11 s (deployment 8691780104). Fire check: all 6 OK for b58941f.
+
+Drain: closed; nothing deferred without a blocker (the entry above names each one).
