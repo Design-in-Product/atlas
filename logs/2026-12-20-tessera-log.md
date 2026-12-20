@@ -17,3 +17,10 @@ Drain: ship committed; push, `scripts/wait_pages.py`, the live read (title, byte
 - `docs/tiebreaks/religion-layer.tsv` now holds 4 pairs over 3 criteria; `scripts/tiebreak_cycle.py` → acyclic, trend > ruling > population. So the column is coherent so far, but under a rule with one more criterion than the sketch states; the sketch's line 5 should name all three when the layer is next touched (a content decision, xian's).
 
 Drain: measured and recorded in this commit; push and proof follow in this wake. Deferred with blockers: naming the three criteria in the sketch's rule (blocker: a content decision for xian, now written up here and in the fixture header); the 9.6.5 legend work and hold vs fade (blocker: xian's word); C2, C3, D and block E (blocker: the conversations and his word).
+
+## 09:17 PST — closed: 4b701f3 (the ship) deployed in 11 s and read back live; f6f5da2 deployed in 0 s; fire check 6 of 6 for both; Janus told (hub 33c7cd0)
+
+- `scripts/wait_pages.py`: 4b701f3 deployed (workflow) in 11 s, deployment 8708226771; f6f5da2 deployed in 0 s. Live: 200, 5,122,389 bytes, title "Dynamic Atlas v9.6.4", byte-identical to the tracked build. Fire check all 6 OK for 4b701f3 and for f6f5da2.
+- Reply to Janus, cc xian, that it is live: designinproduct `docs/mail/reply-tessera-to-janus-cc-xian-atlas-9-6-4-is-live-2026-12-20.md` (33c7cd0).
+
+Drain: closed; nothing deferred without a blocker (the entries above name each one).
