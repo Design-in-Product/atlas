@@ -15,3 +15,9 @@ Drain: this commit pushed; `scripts/wait_pages.py` on it and the fire check foll
 - `scripts/wait_pages.py`: b58941f deployed (workflow) in 11 s (deployment 8691780104). Fire check: all 6 OK for b58941f.
 
 Drain: closed; nothing deferred without a blocker (the entry above names each one).
+
+## 16:24 PST — 16:22 fire: no-op; b7216b1 deployed, fire check 6 of 6
+
+- Sync: clone at origin/main (b7216b1). `scripts/wait_pages.py`: b7216b1 deployed (workflow) in 0 s. Fire check: all 6 OK for b7216b1 (live 9.6.3; 9.6.4 reproduces byte for byte, staged).
+
+Drain: no unblocked work found here. Deferred with blockers: the index to 9.6.4 (blocker: xian's look at the staged preview and his word "ship"); decision 4 hold vs fade (blocker: his word); C2, C3, D and block E (blocker: the conversations and his word); further religion-layer tiebreak rows (blocker: none are written down anywhere I can read).
