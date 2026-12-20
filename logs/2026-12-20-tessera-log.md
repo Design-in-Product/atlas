@@ -24,3 +24,10 @@ Drain: measured and recorded in this commit; push and proof follow in this wake.
 - Reply to Janus, cc xian, that it is live: designinproduct `docs/mail/reply-tessera-to-janus-cc-xian-atlas-9-6-4-is-live-2026-12-20.md` (33c7cd0).
 
 Drain: closed; nothing deferred without a blocker (the entries above name each one).
+
+## 10:23 PST — 10:22 fire: no new work from mail; the 9.6.5 legend question measured and written up for xian; checks
+
+- Sync: clone at origin/main (d796128). `scripts/wait_pages.py`: d796128 deployed in 0 s. Fire check read in the globe's fire entry.
+- The legend "jumping" (xian 12-20): read against the source, the four legends already stack inside the scrolling `.panel-content`; the political legend runs 18 rows (500 BCE) to 93 (2024), swinging up to 17 rows between adjacent keyframes, so the overlay legends below it slide 700 to 1,900 px down the panel as the year changes. `docs/design/legend-9.6.5-2026-12-20.md` lays out the two shapes he named (collapsible sticky sections; tabs), their cost, and a recommendation (sections). Nothing built. Roadmap bullet links the note.
+
+Drain: the note is the unblocked part of 9.6.5 and is done; push and proof follow in this wake. Deferred with blockers: building 9.6.5 (blocker: xian's word on the shape, or "pick one"); hold vs fade (blocker: his comparison); naming the religion rule's three criteria in the sketch (blocker: his content decision); C2, C3, D and block E (blocker: the conversations and his word).
