@@ -1,6 +1,6 @@
 # Legend with several overlays on — the 9.6.5 question (stack or tabs)
 
-**Written 2026-12-20 (Tessera), for xian's decision. Nothing here is built.** Source read: `dynamic-atlas-v8/index.html` lines 91–111, `styles.css` lines 99–167, `controls.js`, `renderer.js`, `moment.js`; counts from the four keyframe files.
+**Written 2026-12-20 (Tessera), for xian's decision; decided and built 2026-12-21 (see the end).** Source read: `dynamic-atlas-v8/index.html` lines 91–111, `styles.css` lines 99–167, `controls.js`, `renderer.js`, `moment.js`; counts from the four keyframe files.
 
 ## What xian saw
 
@@ -34,4 +34,4 @@ Stack with collapsible, sticky sections. It is the smaller change to a structure
 
 Either way the change is 9.6.5 (xian: "a .5 release issue"), built in `dynamic-atlas-v8/`, proven by `scripts/prove_build.sh`, staged at its own URL first as 9.6.4 was.
 
-**Waits on:** xian's word on the shape, or "pick one".
+**Decided 2026-12-21:** xian answered "Tessera picks" (via Janus, 10:50). Built as the recommendation, collapsible sections with sticky headers, in `dynamic-atlas-v8/legend-sections.js` (loads last; counts read from the drawn rows by a MutationObserver; the political section folds by itself when an overlay is on, a hand toggle wins), staged as v9.6.5 at its own URL. One consequence of folding: the data-ends note (`moment.js`) sits inside a section body, so a folded overlay section hides its note until opened; only the political section folds by itself, and it has no note.

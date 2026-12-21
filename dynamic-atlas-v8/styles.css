@@ -166,6 +166,29 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
 .legend-line { width: 24px; flex-shrink: 0; text-align: center; font-size: 14px; line-height: 1; }
 .legend-note { font-size: 11px; font-style: italic; color: #e0b050; margin: 0 0 6px; line-height: 1.3; }
 
+/* 9.6.5: each legend is a collapsible section with a sticky header (legend-sections.js).
+   The header sticks to the top of the scrolling .panel-content; the count is the rows drawn. */
+.legend-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 0 8px;
+  background: #16213e;
+  cursor: pointer;
+  user-select: none;
+}
+.legend-head::before { content: "\25BE"; font-size: 10px; color: #667; width: 10px; }
+.collapsed .legend-head::before { content: "\25B8"; }
+.legend-head:hover .legend-title, .legend-head:focus-visible .legend-title { color: #ccc; }
+.legend-head:focus-visible { outline: 1px solid #e94560; outline-offset: 2px; }
+.legend-count { margin-left: auto; color: #667; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.panel-legends .collapsed > div { display: none; }
+.panel-legends .collapsed { margin-bottom: 8px; }
+
 /* ============================================================
    TIMELINE — compact, responsive
    ============================================================ */

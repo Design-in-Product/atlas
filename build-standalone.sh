@@ -57,6 +57,8 @@ echo "" >> "$OUT"
 cat "$DIR/controls.js" >> "$OUT"
 echo "" >> "$OUT"
 cat "$DIR/moment.js" >> "$OUT"
+echo "" >> "$OUT"
+cat "$DIR/legend-sections.js" >> "$OUT"
 
 cat << 'FOOTER' >> "$OUT"
 </script>
