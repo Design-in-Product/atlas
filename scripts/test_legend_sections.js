@@ -14,7 +14,8 @@ const html = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v8/index.html'), 'u
 const panel = html.slice(html.indexOf('<div id="layers-panel">'), html.indexOf('<!-- External'));
 const script = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v8/legend-sections.js'), 'utf8');
 const css = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v8/styles.css'), 'utf8');
-const built = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v9.6.5-standalone.html'), 'utf8');
+const version = fs.readFileSync(path.join(ATLAS, 'BUILD_VERSION'), 'utf8').trim();
+const built = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v' + version + '-standalone.html'), 'utf8');
 let pass = 0, fail = 0;
 const ok = (c, name) => { if (c) pass++; else { fail++; console.log('FAIL: ' + name); } };
 const tick = () => new Promise(r => setTimeout(r, 0));
@@ -66,7 +67,7 @@ const folded = (d, id) => d.getElementById(id).classList.contains('collapsed');
   ok(/\.panel-legends \.collapsed > div \{ display: none; \}/.test(css), '12: css hides a folded section body');
   ok(/\.legend-head \{\s*position: sticky;/.test(css), '13: css makes the header sticky');
   const iMoment = built.indexOf('function noteLegend('), iSections = built.indexOf('LEGEND SECTIONS');
-  ok(iMoment > 0 && iSections > iMoment && built.includes('class="legend-head"') && built.includes('.panel-legends .collapsed > div'), '14: the 9.6.5 build carries markup, css and the script after moment.js');
+  ok(iMoment > 0 && iSections > iMoment && built.includes('class="legend-head"') && built.includes('.panel-legends .collapsed > div'), '14: the BUILD_VERSION build carries markup, css and the script after moment.js');
   console.log('legend sections tests: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();

@@ -46,3 +46,11 @@
 
 - 5add8ff deployed in 32 s; live https://atlas.dinp.xyz/ 200, 5,127,418 bytes, byte-identical to `dynamic-atlas-v9.6.5-standalone.html`, title "Dynamic Atlas v9.6.5: Historical Map Viewer"; fire check all 6 OK for 5add8ff. Janus and xian told (hub 174d86e). Mail CLEAN at 12:01 and 12:07.
 - Drain: closed; nothing deferred without a blocker (named in the entry above).
+
+## 12:15 PST — xian in chat: fade past 1453, "ship it" (v9.6.6)
+
+- xian, in chat, walking the items waiting on him: on hold vs fade past 1453 he compared the two live views and said "I lean toward fade. How about you?"; I agreed (honest data first: a 1453 map under 1600 borders reads as current; fade shows the data ending and the legend note says why; nothing foreclosed, a longer data set moves the end year for both modes). Offered a staged 9.6.6 and the ask, or a ship on his word; he said "ship it".
+- `dynamic-atlas-v8/moment.js`: `ENDS_DEFAULT = 'fade'`, `ENDS_MODE` starts there; `currentHash()` writes `&ends=<mode>` only when the mode is not the default (before: `&ends=fade` only when fade), so a shared hold link carries `&ends=hold` and old links without a mode follow the default of the day; `readHash()` unchanged (null when no mode, so `applyMoment` leaves the default). Comment updated. `node --check` clean.
+- Test: `scripts/test_ends_mode.js` (plain node, lifts the real functions out of the file with a stubbed location): default fade; hash omits the default; hash carries a chosen hold; both modes parse; no mode and a bogus mode read null. 7 of 7. (Two cases first expected `undefined`; the reader returns `null` by design, the test was wrong, not the code.) `scripts/test_legend_sections.js` now reads the build named by `BUILD_VERSION`: 15 of 15 on the 9.6.6 build.
+- Build: `BUILD_VERSION` 9.6.6 → `dynamic-atlas-v9.6.6-standalone.html`, 5,127,708 bytes; `scripts/prove_build.sh` reproduces it byte for byte (sha256 18c0f3edbd9b…); `index.html` → 9.6.6 on his word in chat, no stage (his call for this one; the "staged and asked" rule from this morning stands for the rest). Deploy proof and live read-back follow.
+- Drain: shipped on his word; proof follows. Deferred: the three criteria in `religion-layer-sketch.md` (blocker: his content decision); C2, C3, D, block E (blocker: the conversations and his word).

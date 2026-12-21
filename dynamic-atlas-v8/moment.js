@@ -10,14 +10,18 @@
 // bar follows the slider without flooding the back button or Safari's limit
 // of 100 history writes per 30 s.
 // B1 (scout decision 4, staged both ways for the conversation): past the last
-// keyframe of an enabled overlay, that overlay's legend says so. &ends=hold
-// (the default) keeps the last map under the note; &ends=fade fades the
-// overlay out across the three political keyframes after 1453 (1492, 1520,
-// 1555), so it is gone by 1555 CE and returns when the slider comes back.
+// keyframe of an enabled overlay, that overlay's legend says so. &ends=fade
+// (the default since 9.6.6, xian's "ship it" in chat 2026-12-21: honest data
+// first, a 1453 map under 1600 borders reads as current) fades the overlay out
+// across the three political keyframes after 1453 (1492, 1520, 1555), so it is
+// gone by 1555 CE and returns when the slider comes back; &ends=hold keeps
+// the last map under the note. The hash carries the mode only when it is not
+// the default, so old links without &ends= follow the default of the day.
 
 var LAYER_IDS = { political: 'layer-political', religion: 'layer-religion',
                   language: 'layer-language', trade: 'layer-trade', modern: 'layer-modern' };
-var ENDS_MODE = 'hold';
+var ENDS_DEFAULT = 'fade';
+var ENDS_MODE = ENDS_DEFAULT;
 var FADE_SPAN_YEARS = 102;   // 1453 to 1555
 
 function formatHashYear(year) {
@@ -48,7 +52,7 @@ function readHash() {
 }
 function currentHash() {
   var h = '#t=' + formatHashYear(currentYear) + '&layers=' + enabledLayerNames().join(',');
-  if (ENDS_MODE === 'fade') h += '&ends=fade';
+  if (ENDS_MODE !== ENDS_DEFAULT) h += '&ends=' + ENDS_MODE;
   return h;
 }
 var hashTimer = null;
