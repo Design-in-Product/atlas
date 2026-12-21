@@ -31,3 +31,10 @@ Drain: closed; nothing deferred without a blocker (the entries above name each o
 - The legend "jumping" (xian 12-20): read against the source, the four legends already stack inside the scrolling `.panel-content`; the political legend runs 18 rows (500 BCE) to 93 (2024), swinging up to 17 rows between adjacent keyframes, so the overlay legends below it slide 700 to 1,900 px down the panel as the year changes. `docs/design/legend-9.6.5-2026-12-20.md` lays out the two shapes he named (collapsible sticky sections; tabs), their cost, and a recommendation (sections). Nothing built. Roadmap bullet links the note.
 
 Drain: the note is the unblocked part of 9.6.5 and is done; push and proof follow in this wake. Deferred with blockers: building 9.6.5 (blocker: xian's word on the shape, or "pick one"); hold vs fade (blocker: his comparison); naming the religion rule's three criteria in the sketch (blocker: his content decision); C2, C3, D and block E (blocker: the conversations and his word).
+
+## 16:34 PST — 16:22 fire
+
+- Sync: clone at origin/main (3517c58). Fire check all 6 OK for 3517c58: live 200, 5,122,389 bytes equal to `dynamic-atlas-v9.6.4-standalone.html`, title agrees, build reproduces byte for byte (sha256 c173b3032de4...), github-pages deployment 8709225667 success, tree unchanged. `wait_pages.py`: 3517c58 deployed in 0 s.
+- `scripts/wait_pages.py` gains the execute bit (mode change only, 100644 to 100755): it has a python3 shebang but a direct call failed with "permission denied" at this fire; the fire check calls it through `python3` and was never affected. Direct call proven after the change.
+- Mail: CLEAN at 16:22 and 16:33. Nothing new for the atlas; the 9.6.5 legend note waits for xian.
+- Drain: nothing else ripe here. Deferred: 9.6.5 legend build (blocker: xian's word on sections or tabs); hold vs fade (blocker: his comparison); the three criteria in `religion-layer-sketch.md` (blocker: his content decision); C2, C3, D, block E (blocker: the conversations and his word).
