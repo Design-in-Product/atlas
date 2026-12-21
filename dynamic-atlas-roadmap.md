@@ -180,6 +180,7 @@ The Mediterranean political entities benefit from proper GIS clipping (shapely i
 ### Finer Layer Detail
 - **Religion splits**: Chalcedonian vs Miaphysite vs Church of the East (post-451 CE), Sunni vs Shia (post-680 CE), Latin vs Orthodox (post-1054 CE)
 - **Longer layer catalog**: eventually a large catalog of possible layers with a limit on how many can be active simultaneously
+- **Loci of cultural influence and how it spread** (idea via Janus, 2026-12-21, from a friend of xian's whose side project https://kynda.ai/ holds a data source of that kind; a video about it is promised and xian will pass it on when it arrives). Fits the overlay pattern (religion, trade routes, languages): diffusion from centres, so the morphing engine's polygon-per-keyframe model may want a flow or gradient rendering, as the population-movements note below says. No action until the video and the data's licence are read; parked in the catalog, not scheduled.
 
 ### Longer Timescales
 - Deeper past: Bronze Age, Neolithic — how far back do we go?
