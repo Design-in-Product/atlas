@@ -15,7 +15,8 @@
 #      the tracked file byte for byte (the source stays lossless)
 #   e. the deploy proof for THIS sha: legacy Pages -> builds/latest commit;
 #      Actions deploy (after A3) -> the github-pages deployment for the sha
-#   f. the working tree's status is the same after the checks as before
+#   f. scripts/wait_pages.py equals the globe's copy except its REPO line (12-21)
+#   g. the working tree's status is the same after the checks as before
 #      (no child wrote into the tree; the build ran in scratch)
 #
 # bash 3.2 (macOS /bin/bash): no arrays, no mapfile, no ${var,,}.
@@ -126,7 +127,19 @@ else
   fi
 fi
 
-# ---- f. nothing wrote into the tree -------------------------------------
+# ---- f. the deploy proof script is the globe's, REPO aside -------------
+# scripts/wait_pages.py is a copy of globe:scripts/wait_pages.py with one line
+# changed (REPO). Until 2026-12-21 it was a 12-10 copy that lacked the globe's
+# 12-13 rule (a superseded deployment reads inactive and passes when the live
+# one descends from it), so a superseded atlas commit read NOT OK, exit 1.
+# Brief 12-15: two copies of one rule drift; this line reads the drift each
+# fire. The globe checkout is xian's seat on Amber, read only, never pulled.
+twin="$HOME/Development/globe/scripts/wait_pages.py"
+if [ ! -f "$twin" ]; then notok "wait_pages twin: $twin not found; cannot tell whether the copy drifted (UNMEASURABLE)"
+elif diff <(grep -v '^REPO = ' scripts/wait_pages.py) <(grep -v '^REPO = ' "$twin") >"$SCRATCH/twin.diff" 2>&1; then ok "wait_pages twin: scripts/wait_pages.py equals the globe's copy except the REPO line"
+else notok "wait_pages twin: scripts/wait_pages.py differs from the globe's copy beyond the REPO line ($(grep -c '^[<>]' "$SCRATCH/twin.diff") changed line(s)); bring it level"; fi
+
+# ---- g. nothing wrote into the tree -------------------------------------
 st1=$(git status --porcelain -uall 2>/dev/null) || st1="UNREADABLE"
 if [ "$st0" = "UNREADABLE" ] || [ "$st1" = "UNREADABLE" ]; then
   notok "tree: git status could not be read before or after the checks"

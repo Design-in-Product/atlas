@@ -1,13 +1,31 @@
 #!/usr/bin/env python3
 """Block until GitHub Pages is SERVING the commit that is on origin/main.
 
-The Tectonic Globe's scripts/wait_pages.py (2026-10-02, 10-09, 12-07) with the
-repo name changed; its docstring explains the design (assert the build's
-COMMIT, read build_type once and ask the right API, never guess a mode).
-Exit 0 only when the target commit is built/deployed successfully, 1 on
-errored/failure, 2 on timeout or unmeasurable.
+Why this exists (2026-10-02): polling builds/latest for status == "built"
+and breaking on the first hit passed vacuously — the "built" belonged to
+the PREVIOUS push, the new push's build hadn't registered yet, and the
+live-site checks that followed ran against the old deploy. Same shape as
+brief 10/01 finding 1: an assertion that passes because the thing never
+ran. The fix is to assert the build's COMMIT, not its status.
+
+2026-10-09: Pages switched to the Actions artifact deploy
+(build_type=workflow). In that mode pages/builds no longer records
+anything; the truth is the `github-pages` environment's deployment for the
+commit, and its latest status. This script reads the repo's build_type
+once and asks the right API, so a one-call revert to legacy needs no
+script change. Prints which mode it checked so the log can quote it.
+
+Exit 0 only when the target commit is built/deployed successfully. 1 on
+errored/failure, 2 on timeout.
 
 Usage: python3 scripts/wait_pages.py [--sha <full sha>] [--timeout 480]
+Default timeout 720 s (2026-12-10; was 480 from 12-07, 300 before): the retry
+path of pages.yml is a failed first deploy-pages, a 30 s wait, then a second
+deploy-pages with its own 600 s ceiling. Natural completions on that path
+measured 354 s (12-07), 313, 441 and 525 s (12-10); the 525 s run outlived the
+480 s default, which then reported TIMEOUT for a deploy that succeeded. 720 s
+is the path's own ceiling (gates ~90 s + 30 s + 600 s); a timeout is a
+right-censored read, never a measurement (brief 12-10, Klatch unit-602).
 """
 import argparse, json, subprocess, sys, time
 
@@ -53,7 +71,7 @@ def workflow(want):
     if deps is None:
         return "wait", f"gh api unreachable ({api.last_error})"
     if not isinstance(deps, list) or not deps:
-        return "wait", "no github-pages deployment registered yet"
+        return never_registered(want)
     d = deps[0]
     sts = api(f"repos/{REPO}/deployments/{d['id']}/statuses?per_page=1")
     if sts is None:
@@ -61,9 +79,84 @@ def workflow(want):
     state = sts[0]["state"] if isinstance(sts, list) and sts else "pending"
     if state == "success":
         return "ok", "deployed (workflow)"
-    if state in ("failure", "error", "inactive"):
+    if state == "inactive":
+        return superseded(want)
+    if state in ("failure", "error"):
         return "err", f"deployment {state} (workflow) — see gh run list --workflow pages"
     return "wait", f"deployment {state}"
+
+
+def is_ancestor(want, live):
+    """0 yes, 1 no, 2 unknown locally (after one fetch)."""
+    for attempt in (0, 1):
+        r = subprocess.run(["git", "merge-base", "--is-ancestor", want, live], capture_output=True)
+        if r.returncode in (0, 1):
+            return r.returncode
+        if attempt == 0:
+            subprocess.run(["git", "fetch", "-q", "origin"], capture_output=True)
+    return 2
+
+
+def never_registered(want):
+    """2026-12-21: a push superseded by the next one within a minute has its
+    workflow run CANCELLED by the concurrency rule before any job runs, so no
+    github-pages deployment is ever registered for that sha (d741f7f: run
+    cancelled 20:44:39Z, ced3529 deployed 20:48). The poll above waited the
+    whole ceiling on "no deployment registered yet" and reported TIMEOUT for a
+    commit whose content was live. Same answer as superseded(): the live
+    successful deployment descending from the wanted commit publishes it.
+    Anything short of that keeps waiting (the sha's own deployment may still
+    register); nothing here turns into a pass without the ancestry read."""
+    deps = api(f"repos/{REPO}/deployments?environment=github-pages&per_page=1")
+    if deps is None:
+        return "wait", f"gh api unreachable ({api.last_error})"
+    if not isinstance(deps, list) or not deps:
+        return "wait", "no github-pages deployment registered yet"
+    d = deps[0]
+    live = d.get("sha", "")
+    if live == want or is_ancestor(want, live) != 0:
+        return "wait", "no github-pages deployment registered yet"
+    sts = api(f"repos/{REPO}/deployments/{d['id']}/statuses?per_page=1")
+    if sts is None:
+        return "wait", f"gh api unreachable ({api.last_error})"
+    state = sts[0]["state"] if isinstance(sts, list) and sts else "pending"
+    if state == "success":
+        return "ok", f"deployed (workflow; no deployment of its own, its run was superseded before one registered; descendant {live[:7]} is live)"
+    return "wait", f"no deployment of its own yet; descendant {live[:7]} is {state}"
+
+
+def superseded(want):
+    """Brief 12-13 (Piper Morgan CIO, red-main: a point check on a moving trunk
+    cannot converge; an ancestry check is true once and true forever). GitHub
+    marks every superseded github-pages deployment "inactive" once a newer one
+    succeeds (read 12-13: the three deployments before the live one all read
+    inactive). So a poll for X that starts, or reads, after a push on top of X
+    has deployed saw X inactive and returned err — a FAIL for a deploy that
+    succeeded and was then superseded. The condition is now: X deployed, or the
+    live successful deployment is a DESCENDANT of X. Checked once."""
+    deps = api(f"repos/{REPO}/deployments?environment=github-pages&per_page=1")
+    if deps is None:
+        return "wait", f"gh api unreachable ({api.last_error})"
+    if not isinstance(deps, list) or not deps:
+        return "err", "deployment inactive (workflow) and no newer deployment registered — see gh run list --workflow pages"
+    d = deps[0]
+    live = d.get("sha", "")
+    sts = api(f"repos/{REPO}/deployments/{d['id']}/statuses?per_page=1")
+    if sts is None:
+        return "wait", f"gh api unreachable ({api.last_error})"
+    state = sts[0]["state"] if isinstance(sts, list) and sts else "pending"
+    if live == want:
+        return "err", "deployment inactive (workflow) yet newest for the environment — see gh run list --workflow pages"
+    anc = is_ancestor(want, live)
+    if anc == 2:
+        return "err", f"deployment inactive (workflow); live deployment {live[:7]} is unknown locally after a fetch — cannot tell whether it descends from the wanted commit"
+    if anc == 1:
+        return "err", f"deployment inactive (workflow); live deployment {live[:7]} does not descend from the wanted commit — see gh run list --workflow pages"
+    if state == "success":
+        return "ok", f"deployed (workflow; superseded by descendant {live[:7]}, now live)"
+    if state in ("failure", "error", "inactive"):
+        return "err", f"deployment inactive (workflow); its descendant {live[:7]} reads {state} — see gh run list --workflow pages"
+    return "wait", f"deployment inactive (workflow); descendant {live[:7]} is {state}"
 
 
 def main():

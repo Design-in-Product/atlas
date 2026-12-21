@@ -47,7 +47,7 @@ This file is the living state; history lives in `logs/`. Plan and reasoning: `gl
 | `docs/handoff-tessera-2026-12-10.md` | this file |
 | `logs/2026-12-10-tessera-log.md` | the first atlas log; one entry per fire or wake from here on |
 | `scripts/fire_check.sh` | the per-fire health check, six lines, exit 0 only when all OK |
-| `.github/workflows/pages.yml`, `.pages-exclude`, `scripts/stage_pages.sh`, `scripts/wait_pages.py` | the deploy (A3), its exclusion list, the stage, the proof |
+| `.github/workflows/pages.yml`, `.pages-exclude`, `scripts/stage_pages.sh`, `scripts/wait_pages.py` (since 12-21 the globe's file with `REPO` swapped, checked each fire by the fire check's twin line; the 12-10 copy lacked the superseded-deployment rule and read a superseded commit as NOT OK) | the deploy (A3), its exclusion list, the stage, the proof |
 | `dynamic-atlas-roadmap.md` | the roadmap, with "Built state (2026-12-10, measured)" at the top |
 | `build-standalone.sh`, `BUILD_VERSION`, `scripts/prove_build.sh`, `dynamic-atlas-v8/`, `dynamic-atlas-v8/moment.js` | the build, the version it produces, the one byte-for-byte proof both the fire check and the workflow run (12-15), its source, and the 12-14 file (hash moment, data-ends note) |
 | `scripts/tiebreak_cycle.py`, `docs/tiebreaks/religion-layer.tsv` | the cycle test for a hand-labelled column (brief 12-19): one line per overlap row, `row_id, criterion_won, criterion_lost, source`; exit 0 acyclic with the implied order, 1 cycle with the rows behind each edge, 2 nothing recorded; `--self-test` plants a cycle. The religion layer's fixture has 1 pair (ruling > population, sketch line 155). |
