@@ -41,3 +41,8 @@
 - Janus (11:58): xian picked "Ship" on his attention rollup at 11:45, plain "Ship" rather than the standing ".5 releases ship on your pick", so each future .5 release is staged and asked (recorded in `CLAUDE.md` and the handoff).
 - Ship: `index.html` → `dynamic-atlas-v9.6.5-standalone.html` (symlink retarget; the stage materialises it). `BUILD_VERSION` already 9.6.5, so the proof is unchanged. `CLAUDE.md`, handoff and roadmap say 9.6.5 is live. Read-back and the reply to Janus follow the deploy proof.
 - Drain: shipped on his word; proof follows. Deferred: hold vs fade (blocker: his comparison; hold ships by default); the three criteria in `religion-layer-sketch.md` (blocker: his content decision); C2, C3, D, block E (blocker: the conversations and his word).
+
+## 12:08 PST — mail wake closed: 9.6.5 live and read back
+
+- 5add8ff deployed in 32 s; live https://atlas.dinp.xyz/ 200, 5,127,418 bytes, byte-identical to `dynamic-atlas-v9.6.5-standalone.html`, title "Dynamic Atlas v9.6.5: Historical Map Viewer"; fire check all 6 OK for 5add8ff. Janus and xian told (hub 174d86e). Mail CLEAN at 12:01 and 12:07.
+- Drain: closed; nothing deferred without a blocker (named in the entry above).
