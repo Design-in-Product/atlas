@@ -38,3 +38,8 @@ Drain: the note is the unblocked part of 9.6.5 and is done; push and proof follo
 - `scripts/wait_pages.py` gains the execute bit (mode change only, 100644 to 100755): it has a python3 shebang but a direct call failed with "permission denied" at this fire; the fire check calls it through `python3` and was never affected. Direct call proven after the change.
 - Mail: CLEAN at 16:22 and 16:33. Nothing new for the atlas; the 9.6.5 legend note waits for xian.
 - Drain: nothing else ripe here. Deferred: 9.6.5 legend build (blocker: xian's word on sections or tabs); hold vs fade (blocker: his comparison); the three criteria in `religion-layer-sketch.md` (blocker: his content decision); C2, C3, D, block E (blocker: the conversations and his word).
+
+## 16:37 PST — 16:22 fire closed
+
+- f75fd06 deployed in 0 s (direct `scripts/wait_pages.py` call); fire check all 6 OK for f75fd06. Mail CLEAN at 16:34 and 16:37.
+- Drain: closed; nothing deferred without a blocker (named in the fire entry above).
