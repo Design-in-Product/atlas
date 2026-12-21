@@ -71,3 +71,8 @@
 
 - Janus's memo in the globe inbox (14:21, cc xian, no action asked): a friend of xian's suggested a layer for loci of cultural influence and how it spread; their side project holds a data source of that kind; a video is promised via xian. Filed under Finer Layer Detail in this roadmap as a parked catalog entry, with the licence read named as the gate (memory: read the licence from the hosting record, never the pitch). The globe repo's roadmap is the films' and viewer's; layers live here.
 - Drain: filed; nothing to build until the video arrives (blocker: xian passing it on). Other deferrals as above.
+
+## 14:28 PST — closed
+
+- 5038fa8 deployed (workflow). Mail CLEAN at 14:24 and 14:27.
+- Drain: closed; nothing deferred without a blocker (named above).
