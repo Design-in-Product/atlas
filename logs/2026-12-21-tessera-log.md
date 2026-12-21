@@ -61,3 +61,8 @@
 - The file is now the globe's `scripts/wait_pages.py` with the `REPO` line swapped (brief 12-15: one rule, not two drifting copies). Tests: 86970b4 "deployed (workflow; superseded by descendant f53a512, now live)"; f53a512 "deployed" in 0 s; a planted dangling commit (no parent) still times out with "no github-pages deployment registered yet".
 - `scripts/fire_check.sh` gains check f, "wait_pages twin": the file equals the globe's copy except the REPO line, read from xian's globe checkout on Amber (read only); drift is NOT OK with the changed-line count, an absent twin is NOT OK (UNMEASURABLE). The tree check is g. Run: 7 of 7 OK for f53a512. Handoff pointers row updated.
 - Drain: done; proof follows. Deferred: the three criteria in `religion-layer-sketch.md` (blocker: xian's content decision); C2, C3, D, block E (blocker: the conversations and his word).
+
+## 13:02 PST — closed
+
+- dffc471 deployed in 32 s; fire check all 7 OK for dffc471 (wait_pages twin equal). Mail CLEAN at 12:57 and 13:02.
+- Drain: closed; nothing deferred without a blocker (named above).
