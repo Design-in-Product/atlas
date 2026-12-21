@@ -15,3 +15,8 @@
 
 - Clone at origin/main (093da47); deployed in 0 s; fire check all 6 OK. Mail CLEAN at 10:22 and 10:24. No-op otherwise.
 - Drain: nothing ripe here. Deferred: 9.6.5 legend build (blocker: xian's word on sections or tabs); hold vs fade (blocker: his comparison); the three criteria in `religion-layer-sketch.md` (blocker: his content decision); C2, C3, D, block E (blocker: the conversations and his word).
+
+## 10:28 PST — 10:22 fire closed
+
+- 31b713f deployed in 0s. Mail CLEAN at 10:28.
+- Drain: closed; nothing deferred without a blocker (named above).
