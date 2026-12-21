@@ -30,3 +30,8 @@
 - One consequence recorded in the design note: a folded overlay section hides its data-ends note until opened; only the political section folds by itself, and it has no note.
 - Staged, not shipped: the index stays at 9.6.4, as 9.6.4 itself was staged first. Preview once deployed: https://atlas.dinp.xyz/dynamic-atlas-v9.6.5-standalone.html (try `#t=1200CE&layers=political,religion,trade`). CLAUDE.md's served-build line still said 9.6.3 (stale since the 12-20 ship); fixed with this commit.
 - Drain: build, proof and test done; reply to Janus follows the deploy proof. Deferred: moving the index to 9.6.5 (blocker: xian's look at the preview and his word "ship", or his word that .5 releases ship on my pick); hold vs fade (blocker: his comparison; hold ships by default); the three criteria in `religion-layer-sketch.md` (blocker: his content decision); C2, C3, D, block E (blocker: the conversations and his word).
+
+## 11:06 PST — mail wake closed
+
+- 042ca39 deployed in 64 s; the preview URL answers 200, 5,127,418 bytes, byte-identical to the tracked 9.6.5; fire check all 6 OK. Janus and xian told (hub 34f06bd) with the preview URL and the index question. Mail CLEAN at 11:02 and 11:06.
+- Drain: closed; nothing deferred without a blocker (named in the entry above).
