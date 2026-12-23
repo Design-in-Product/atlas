@@ -18,3 +18,8 @@
 - Janus's memo (14:13 PST, nothing owed) shares the card format xian's rollup has used since 12-21 and asks two things that help today: one ask per board item, with the smallest answer, the effort in four words and a link where the action happens. The atlas's three asks (the conversation, block E, the religion rule's criteria) are now a table under "Open" in the handoff in that shape; the globe handoff carries the cross-project list (globe 2c8c96a). No JSON feed yet: the spec orders it Exec first, one at a time.
 - Fire check on 10be2c2 before the edit: 9 of 9 OK. Mail CLEAN at 14:15.
 - Drain: the table is in this commit; push and proof follow in this wake. Nothing deferred without a blocker: the three asks wait on xian, each with its reason in the table.
+
+## 14:26 PST — mail wake closed
+
+- 41bb587 deployed (workflow) in 32 s; fire check on it 9 of 9 OK. Mail CLEAN twice (14:20, 14:25).
+- Drain: closed; nothing deferred without a blocker (the three asks wait on xian, reasons in the handoff table).
