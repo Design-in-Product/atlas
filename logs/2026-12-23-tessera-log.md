@@ -12,3 +12,9 @@
 
 - 91cf88c deployed (workflow); fire check 9 of 9 OK for 91cf88c. Mail CLEAN at 10:33 and 10:37.
 - Drain: closed; nothing deferred without a blocker (named above).
+
+## 14:20 PST — mail wake (globe inbox): Janus's attention-cards spec
+
+- Janus's memo (14:13 PST, nothing owed) shares the card format xian's rollup has used since 12-21 and asks two things that help today: one ask per board item, with the smallest answer, the effort in four words and a link where the action happens. The atlas's three asks (the conversation, block E, the religion rule's criteria) are now a table under "Open" in the handoff in that shape; the globe handoff carries the cross-project list (globe 2c8c96a). No JSON feed yet: the spec orders it Exec first, one at a time.
+- Fire check on 10be2c2 before the edit: 9 of 9 OK. Mail CLEAN at 14:15.
+- Drain: the table is in this commit; push and proof follow in this wake. Nothing deferred without a blocker: the three asks wait on xian, each with its reason in the table.
