@@ -16,7 +16,9 @@
 #   e. the deploy proof for THIS sha: legacy Pages -> builds/latest commit;
 #      Actions deploy (after A3) -> the github-pages deployment for the sha
 #   f. scripts/wait_pages.py equals the globe's copy except its REPO line (12-21)
-#   g. the working tree's status is the same after the checks as before
+#   h. every script parses, with a planted-error control (12-23)
+#   i. the ends-mode test passes on the source (12-23)
+#   j. the working tree's status is the same after the checks as before
 #      (no child wrote into the tree; the build ran in scratch)
 #
 # bash 3.2 (macOS /bin/bash): no arrays, no mapfile, no ${var,,}.
@@ -139,7 +141,45 @@ if [ ! -f "$twin" ]; then notok "wait_pages twin: $twin not found; cannot tell w
 elif diff <(grep -v '^REPO = ' scripts/wait_pages.py) <(grep -v '^REPO = ' "$twin") >"$SCRATCH/twin.diff" 2>&1; then ok "wait_pages twin: scripts/wait_pages.py equals the globe's copy except the REPO line"
 else notok "wait_pages twin: scripts/wait_pages.py differs from the globe's copy beyond the REPO line ($(grep -c '^[<>]' "$SCRATCH/twin.diff") changed line(s)); bring it level"; fi
 
-# ---- g. nothing wrote into the tree -------------------------------------
+# ---- h. every script parses; the part outside this program is named -------
+# Brief 12-23 (Klatch units 669-671): test-like code outside the checked
+# program kept a type error for two days. No TypeScript here; the analogue is
+# a script nothing runs each fire. bash -n, python ast.parse (never py_compile,
+# which writes __pycache__ into the tree and would trip the tree check), node
+# --check, over scripts/ and build-standalone.sh. Control: two planted syntax
+# errors in scratch must read red. Outside this program by design (handoff):
+# scripts/test_legend_sections.js needs jsdom, which lives outside the tree,
+# and is run by hand at each legend change; scripts/tiebreak_cycle.py is an
+# analysis tool over docs/tiebreaks/, run by hand.
+sweep=$(FIRE_SCRATCH="$SCRATCH" python3 -I - <<'PYS' 2>/dev/null
+import ast,os,subprocess
+files=sorted(os.path.join('scripts',f) for f in os.listdir('scripts') if f.endswith(('.sh','.py','.js')))+['build-standalone.sh']
+def parses(p):
+    if p.endswith('.sh'): return subprocess.run(['bash','-n',p],capture_output=True).returncode==0
+    if p.endswith('.js'): return subprocess.run(['node','--check',p],capture_output=True).returncode==0
+    try: ast.parse(open(p,encoding='utf-8',errors='replace').read(),filename=p); return True
+    except SyntaxError: return False
+red=[p for p in files if not parses(p)]
+d=os.environ['FIRE_SCRATCH']; a=os.path.join(d,'planted.py'); b=os.path.join(d,'planted.sh')
+open(a,'w').write('def (:\n'); open(b,'w').write('if then fi (\n')
+ctl=int(not parses(a))+int(not parses(b))
+print(len(files),len(red),ctl,' '.join(red[:5]))
+PYS
+)
+read -r sn sred sctl srednames <<< "${sweep:-}"
+if [ -z "$sweep" ]; then notok "scripts parse: sweep did not run (UNMEASURABLE)"
+elif [ "${sctl:-0}" != 2 ]; then notok "scripts parse: control read $sctl of 2 planted syntax errors as red; the sweep is blind"
+elif [ "${sred:-0}" != 0 ]; then notok "scripts parse: $sred of $sn scripts do not parse ($srednames)"
+else ok "scripts parse: all $sn scripts parse (scripts/ and build-standalone.sh; control: 2 planted errors read red)"; fi
+
+# ---- i. the ends-mode test runs on the source each fire -------------------
+# Plain node, no dependency outside the tree; it counts its anchors (brief
+# 12-23) and refuses with the anchor named when the source moves under it.
+if ! command -v node >/dev/null 2>&1; then notok "ends-mode test: node not on PATH (UNMEASURABLE)"
+elif em=$(node scripts/test_ends_mode.js dynamic-atlas-v8/moment.js 2>&1 | tail -1) && printf '%s' "$em" | grep -qE ' 0 failed$'; then ok "ends-mode test: $em"
+else notok "ends-mode test: ${em:-no output}"; fi
+
+# ---- j. nothing wrote into the tree -------------------------------------
 st1=$(git status --porcelain -uall 2>/dev/null) || st1="UNREADABLE"
 if [ "$st0" = "UNREADABLE" ] || [ "$st1" = "UNREADABLE" ]; then
   notok "tree: git status could not be read before or after the checks"

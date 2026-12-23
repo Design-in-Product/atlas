@@ -46,7 +46,7 @@ This file is the living state; history lives in `logs/`. Plan and reasoning: `gl
 | `CLAUDE.md` | the agent file: session start, rules, paths, publishing, duty cycle |
 | `docs/handoff-tessera-2026-12-10.md` | this file |
 | `logs/2026-12-10-tessera-log.md` | the first atlas log; one entry per fire or wake from here on |
-| `scripts/fire_check.sh` | the per-fire health check, six lines, exit 0 only when all OK |
+| `scripts/fire_check.sh` | the per-fire health check, nine checks (a to f, h, i, j; 12-23 added the syntax sweep over every script with a planted-error control and the plain-node ends-mode test), exit 0 only when all OK. **Outside its program by design** (brief 12-23): `scripts/test_legend_sections.js` needs jsdom, which lives outside the tree, so it is run by hand at each legend change; `scripts/tiebreak_cycle.py` is an analysis tool over `docs/tiebreaks/`, run by hand. Both are parsed by the sweep each fire. |
 | `.github/workflows/pages.yml`, `.pages-exclude`, `scripts/stage_pages.sh`, `scripts/wait_pages.py` (since 12-21 the globe's file with `REPO` swapped, checked each fire by the fire check's twin line; the 12-10 copy lacked the superseded-deployment rule and read a superseded commit as NOT OK) | the deploy (A3), its exclusion list, the stage, the proof |
 | `dynamic-atlas-roadmap.md` | the roadmap, with "Built state (2026-12-10, measured)" at the top |
 | `build-standalone.sh`, `BUILD_VERSION`, `scripts/prove_build.sh`, `dynamic-atlas-v8/`, `dynamic-atlas-v8/moment.js` | the build, the version it produces, the one byte-for-byte proof both the fire check and the workflow run (12-15), its source, and the 12-14 file (hash moment, data-ends note) |

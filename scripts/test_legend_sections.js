@@ -11,7 +11,9 @@ const fs = require('fs'), path = require('path');
 const { JSDOM } = require('jsdom');
 const ATLAS = process.argv[2] || '.';
 const html = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v8/index.html'), 'utf8');
-const panel = html.slice(html.indexOf('<div id="layers-panel">'), html.indexOf('<!-- External'));
+// Brief 12-23 (Klatch unit-667): anchors are counted and refused unless they occur exactly once.
+const at = (hay, needle) => { const n = hay.split(needle).length - 1; if (n !== 1) { console.error('legend sections tests: anchor ' + JSON.stringify(needle) + ' occurs ' + n + ' time(s), expected 1 — the test cannot locate its subject (NOT OK)'); process.exit(2); } return hay.indexOf(needle); };
+const panel = html.slice(at(html, '<div id="layers-panel">'), at(html, '<!-- External'));
 const script = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v8/legend-sections.js'), 'utf8');
 const css = fs.readFileSync(path.join(ATLAS, 'dynamic-atlas-v8/styles.css'), 'utf8');
 const version = fs.readFileSync(path.join(ATLAS, 'BUILD_VERSION'), 'utf8').trim();
@@ -66,7 +68,7 @@ const folded = (d, id) => d.getElementById(id).classList.contains('collapsed');
   // 12-14: the CSS carries the fold and the sticky header; the build carries script, markup and css
   ok(/\.panel-legends \.collapsed > div \{ display: none; \}/.test(css), '12: css hides a folded section body');
   ok(/\.legend-head \{\s*position: sticky;/.test(css), '13: css makes the header sticky');
-  const iMoment = built.indexOf('function noteLegend('), iSections = built.indexOf('LEGEND SECTIONS');
+  const iMoment = at(built, 'function noteLegend('), iSections = at(built, 'LEGEND SECTIONS');
   ok(iMoment > 0 && iSections > iMoment && built.includes('class="legend-head"') && built.includes('.panel-legends .collapsed > div'), '14: the BUILD_VERSION build carries markup, css and the script after moment.js');
   console.log('legend sections tests: ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
