@@ -9,3 +9,8 @@
 
 - Sync: already up to date at 6f4a1bf. Fire check 7 of 7 OK (live 9.6.6, build byte for byte, deployment success, wait_pages twin equal). No mail; brief unchanged.
 - Drain: nothing unblocked here. Deferred: religion criteria in the sketch (blocker: xian's content decision); C2, C3, D, block E (blocker: the conversations and his word); the cultural-influence layer (blocker: the video xian will pass on).
+
+## 16:27 PST — closed
+
+- ba99a63 deployed (workflow). Mail CLEAN at 16:24 and 16:27.
+- Drain: closed; nothing deferred without a blocker (named above).
