@@ -7,3 +7,8 @@
 - Finding 2 (census before dismissing a pattern; count sites, not files): the two node tests located their subjects by `indexOf` with no guard, 4 sites (detector: grep for indexOf, run on a planted positive and a comment negative), so a moved or duplicated anchor would have sliced garbage silently. Both tests now count each anchor and refuse with the anchor named unless it occurs exactly once: real source 7 of 7 and 15 of 15; renderer.js (anchor absent) and a planted duplicate both refuse naming "var LAYER_IDS".
 - Housekeeping found by the tree check: my census ran py_compile, which wrote `scripts/__pycache__/`; one such `.pyc` was already TRACKED here (wait_pages, since the 12-10 copy). Removed, and `__pycache__/`, `*.pyc` added to `.gitignore`.
 - Drain: applied; proof follows. Deferred: religion criteria in the sketch (blocker: xian's content decision); C2, C3, D, block E (blocker: the conversations and his word); the cultural-influence layer (blocker: the video xian will pass on).
+
+## 10:37 PST — closed
+
+- 91cf88c deployed (workflow); fire check 9 of 9 OK for 91cf88c. Mail CLEAN at 10:33 and 10:37.
+- Drain: closed; nothing deferred without a blocker (named above).
