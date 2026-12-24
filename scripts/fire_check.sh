@@ -151,9 +151,26 @@ else notok "wait_pages twin: scripts/wait_pages.py differs from the globe's copy
 # scripts/test_legend_sections.js needs jsdom, which lives outside the tree,
 # and is run by hand at each legend change; scripts/tiebreak_cycle.py is an
 # analysis tool over docs/tiebreaks/, run by hand.
+# Brief 12-24 (Klatch units 676-677): a population picked by file name misses
+# the files named differently; print the excluded set. Measured 12-24: 42
+# tracked .js files sat outside scripts/, all parse (node --check, 0 red), and
+# the biggest group is the live program itself, the source the build
+# concatenates. So the population now adds the files build-standalone.sh
+# reads (its own listing, the independent rule), and what is left out is
+# printed with its reason: the source-folder files the build does not read
+# (stale merge inputs, roadmap "Source and build") and the retired folders
+# (kept until block E). A build that lists no source file is NOT OK.
 sweep=$(FIRE_SCRATCH="$SCRATCH" python3 -I - <<'PYS' 2>/dev/null
-import ast,os,subprocess
-files=sorted(os.path.join('scripts',f) for f in os.listdir('scripts') if f.endswith(('.sh','.py','.js')))+['build-standalone.sh']
+import ast,os,subprocess,re
+build=open('build-standalone.sh',encoding='utf-8',errors='replace').read()
+m=re.search(r'^DIR="([^"]+)"',build,re.M); srcdir=m.group(1) if m else 'dynamic-atlas-v8'
+inbuild=[os.path.join(srcdir,f) for f in re.findall(r'cat "\$DIR/([A-Za-z0-9_.-]+\.js)"',build)]
+files=sorted(os.path.join('scripts',f) for f in os.listdir('scripts') if f.endswith(('.sh','.py','.js')))+['build-standalone.sh']+inbuild
+tracked=subprocess.run(['git','ls-files','*.js','*.sh','*.py'],capture_output=True,text=True).stdout.split()
+left=[f for f in tracked if f not in files]
+stale=[f for f in left if f.startswith(srcdir+'/')]
+retired=sorted({f.split('/')[0] for f in left if not f.startswith(srcdir+'/')})
+nret=len(left)-len(stale)
 def parses(p):
     if p.endswith('.sh'): return subprocess.run(['bash','-n',p],capture_output=True).returncode==0
     if p.endswith('.js'): return subprocess.run(['node','--check',p],capture_output=True).returncode==0
@@ -163,14 +180,19 @@ red=[p for p in files if not parses(p)]
 d=os.environ['FIRE_SCRATCH']; a=os.path.join(d,'planted.py'); b=os.path.join(d,'planted.sh')
 open(a,'w').write('def (:\n'); open(b,'w').write('if then fi (\n')
 ctl=int(not parses(a))+int(not parses(b))
-print(len(files),len(red),ctl,' '.join(red[:5]))
+print(len(files),len(inbuild),len(red),ctl,len(left),len(stale),nret)
+print(' '.join(os.path.basename(f) for f in stale) or '-')
+print(' '.join(retired) or '-')
+print(' '.join(red[:5]) or '-')
 PYS
 )
-read -r sn sred sctl srednames <<< "${sweep:-}"
+read -r sn snb sred sctl sleft sstale snret <<< "$(printf '%s\n' "${sweep:-}" | sed -n 1p)"
+sstalenames=$(printf '%s\n' "${sweep:-}" | sed -n 2p); sretired=$(printf '%s\n' "${sweep:-}" | sed -n 3p); srednames=$(printf '%s\n' "${sweep:-}" | sed -n 4p)
 if [ -z "$sweep" ]; then notok "scripts parse: sweep did not run (UNMEASURABLE)"
-elif [ "${sctl:-0}" != 2 ]; then notok "scripts parse: control read $sctl of 2 planted syntax errors as red; the sweep is blind"
-elif [ "${sred:-0}" != 0 ]; then notok "scripts parse: $sred of $sn scripts do not parse ($srednames)"
-else ok "scripts parse: all $sn scripts parse (scripts/ and build-standalone.sh; control: 2 planted errors read red)"; fi
+elif [ "${sctl:-0}" != 2 ]; then notok "scripts parse: control read $sctl of 2 planted unparsable files as red; the sweep is blind"
+elif [ "${snb:-0}" = 0 ]; then notok "scripts parse: build-standalone.sh lists no source file to parse; the population lost the live program"
+elif [ "${sred:-0}" != 0 ]; then notok "scripts parse: $sred of $sn files do not parse ($srednames)"
+else ok "scripts parse: all $sn files parse (scripts/, build-standalone.sh and the $snb source files it reads); left out: $sleft ($sstale in the source folder the build does not read: $sstalenames; $snret in retired folders $sretired, kept until block E) (control: 2 planted unparsable files read red)"; fi
 
 # ---- i. the ends-mode test runs on the source each fire -------------------
 # Plain node, no dependency outside the tree; it counts its anchors (brief
