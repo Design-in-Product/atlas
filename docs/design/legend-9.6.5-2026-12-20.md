@@ -1,6 +1,6 @@
 # Legend with several overlays on — the 9.6.5 question (stack or tabs)
 
-**Written 2026-12-20 (Tessera), for xian's decision; decided and built 2026-12-21 (see the end).** Source read: `dynamic-atlas-v8/index.html` lines 91–111, `styles.css` lines 99–167, `controls.js`, `renderer.js`, `moment.js`; counts from the four keyframe files.
+**Written 2026-12-20 (Tessera), for xian's decision; decided and built 2026-12-21 (see the end).** Source read (at 3517c58): `dynamic-atlas-v8/index.html`, the `panel-legends` div (cited as lines 91–111 then; re-read 2026-12-25 after 042ca39 rewrote its headings, still those lines), `styles.css` from `.panel-content` to `.legend-note` (cited as lines 99–167 then; 042ca39 added the 9.6.5 `.legend-head` rules after them, lines 169–190 on 12-25, so the range no longer covers all the legend styling), `controls.js`, `renderer.js`, `moment.js`; counts from the four keyframe files. Constructs are named so the citation survives line shifts (brief 12-25).
 
 ## What xian saw
 

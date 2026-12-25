@@ -1,16 +1,19 @@
 # Implied pairwise priorities in the religion layer's hand-labelled `tradition`
 # column (religion-layer-sketch.md; data dynamic-atlas-v8/religion-keyframes.js).
-# The stated rule is "majority/dominant tradition per region" (sketch line 5),
+# The stated rule is the sketch's bullet "Show majority/dominant tradition per
+# region" (cited as line 5 at dccc336, the sketch's only commit),
 # which hides two criteria: the RULING power's religion and the POPULATION
-# majority. One overlap decision is recorded (sketch line 155, Egypt 680 CE,
-# majority Coptic under Muslim rule, labelled SUNNI). Add a line for every
+# majority. One overlap decision is recorded in the sketch's "680 (Early Umayyad)"
+# section, its "Key nuance" paragraph (cited as line 155 at dccc336; Egypt 680 CE,
+# majority Coptic under Muslim rule, labelled SUNNI). Constructs are named so the
+# citations survive line shifts (brief 12-25). Add a line for every
 # overlap row decided from now on; run scripts/tiebreak_cycle.py on this file
 # before publishing a change to the column. Criteria names: ruling (the state's
 # religion), population (the majority's), trend (a growing minority, usually on
 # the trade coasts). The 2026-12-20 rows were read from the feature descriptions
 # and the polygons (point-in-polygon on Delhi, Lahore, Trowulan), brief 12-20.
 row_id	criterion_won	criterion_lost	source
-680-egypt	ruling	population	religion-layer-sketch.md:155
+680-egypt	ruling	population	religion-layer-sketch.md "Key nuance" paragraph under "### 680 (Early Umayyad)" (line 155 at dccc336)
 1200-north-india	ruling	population	dynamic-atlas-v8/religion-keyframes.js 1200 ISLAM desc; Delhi and Lahore inside the ISLAM polygon, HINDU desc says the north is under Muslim rule
 1350-java	trend	ruling	dynamic-atlas-v8/religion-keyframes.js 1350 ISLAM_SEA desc "Majapahit Hindu-Buddhist but Islam growing"; Trowulan inside the ISLAM_SEA polygon
 1350-java	trend	population	same row: Islam was a coastal minority on Java in 1350
