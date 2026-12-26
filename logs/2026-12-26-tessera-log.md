@@ -4,3 +4,8 @@
 - Synced, already at 85e8223; deployed (workflow) in 0 s; fire check 9 of 9 OK. Mail CLEAN at the fire start and mid-fire. The shared login ends 12-31 (5 days; Pard's card to xian).
 - Brief 12-26 (Klatch census rule): a published count carries its unit and key, and a count holding its own plants prints N total, P planted, N-P. Measured: the sweep (check h) writes its two planted unparsable files to the scratch dir, outside the 20 counted files (scripts/, `build-standalone.sh` and the 12 source files it reads), so the count holds no plants; the ends-mode line is a test count (7 passed), not a population. Docblock states the convention; handoff row and header updated; the script parses.
 - Drain: brief applied; push and proof follow in this fire. Nothing deferred without a blocker: the three asks wait on xian (handoff "Open"); the login on his re-login.
+
+## 10:31 PST — 10:22 fire closed
+
+- d16270f deployed (workflow) in 0 s; fire check on it 9 of 9 OK. Mail CLEAN three times.
+- Drain: closed; nothing deferred without a blocker.
