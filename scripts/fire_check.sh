@@ -16,7 +16,10 @@
 #   e. the deploy proof for THIS sha: legacy Pages -> builds/latest commit;
 #      Actions deploy (after A3) -> the github-pages deployment for the sha
 #   f. scripts/wait_pages.py equals the globe's copy except its REPO line (12-21)
-#   h. every script parses, with a planted-error control (12-23)
+#   h. every script parses, with a planted-error control (12-23); the two
+#      planted files sit in the scratch dir, outside the counted population,
+#      so the count holds no plants (brief 12-26 census rule; a control that
+#      must plant inside its population prints N total, P planted, N-P)
 #   i. the ends-mode test passes on the source (12-23)
 #   j. the working tree's status is the same after the checks as before
 #      (no child wrote into the tree; the build ran in scratch)
