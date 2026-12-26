@@ -9,3 +9,8 @@
 
 - 44726f7 deployed (workflow) in 0 s; fire check on it 9 of 9 OK. Mail CLEAN three times.
 - Drain: closed; nothing deferred without a blocker.
+
+## 16:24 PST — 16:22 fire: no-op; 18d2755 proven deployed
+
+- Synced, already at 18d2755; deployed (workflow) in 0 s; fire check 9 of 9 OK. Brief still 12-25 (applied 10:22). Mail CLEAN at the fire start. The shared login ends 12-31 (5 days; on Pard's card to xian).
+- Drain: no-op fire; push and proof follow in this fire. Nothing deferred without a blocker: the three asks wait on xian (handoff "Open"); the login on his re-login.
