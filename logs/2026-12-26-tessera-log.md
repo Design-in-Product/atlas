@@ -15,3 +15,8 @@
 - Sync: clone already at origin/main (a93f4a0). Brief 12-26 already applied at the 10:22 fire; the latest page still names it.
 - Fire check on a93f4a0: 9 of 9 OK (live 9.6.6 byte-equal to the build, deployment success, wait_pages twin equal, 20 files parse with 2 planted controls red, ends-mode 7 passed, tree unchanged). Mail CLEAN at 30 minutes and 5 hours.
 - Drain: closed; nothing deferred without a blocker (C2, C3, D and block E wait on xian's compare-notes conversation, handoff Open table).
+
+## 16:29 PST, 16:22 fire closed
+
+- 064ea38 deployed (workflow) in 32 s. Mail CLEAN at two consecutive checks after the push.
+- Drain: closed; nothing deferred without a blocker.
