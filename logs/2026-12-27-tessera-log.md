@@ -7,3 +7,8 @@
 - Fire check on 2da891d at 10:25:24: 2 NOT OK of 9, the live site answered HTTP 503 with GitHub's error page and the title check followed; the 10:27:26 run read 200 and 5127708 bytes, GitHub's status API shows Pages operational with no unresolved incident: a two-minute blip, recorded.
 - Blockers in the Open table name xian's conversations and his word, no missing artefact; nothing to reword.
 - Handoff: header re-dated, the fire_check row says ten checks with k.
+
+## 10:38 PST, 10:22 fire closed
+
+- 879e37b deployed (workflow); fire check on it: all 10 checks OK for 879e37b, provenance CLEAN. Mail CLEAN at two consecutive checks.
+- Drain: closed; nothing deferred without a blocker (C2, C3, D and block E wait on xian's compare-notes conversation).
