@@ -23,6 +23,15 @@
 #   i. the ends-mode test passes on the source (12-23)
 #   j. the working tree's status is the same after the checks as before
 #      (no child wrote into the tree; the build ran in scratch)
+#   k. provenance (brief 12-27, Klatch unit-691): the commit the SUMMARY names
+#      is the bytes the checks read. `git rev-parse HEAD` says which commit the
+#      branch points at; the checks read the disk. Printing the first as the
+#      provenance of the second vouches for text nobody compared. git status
+#      at the start IS the comparison: every tracked file's disk bytes against
+#      HEAD's blob, plus the untracked names. Empty reads CLEAN and the SUMMARY
+#      names HEAD; anything else reads DIVERGED (or UNGRADED when status could
+#      not be read) and the SUMMARY names the working tree, never the commit.
+#      Control: the grader is fed a planted status line and must read DIVERGED.
 #
 # bash 3.2 (macOS /bin/bash): no arrays, no mapfile, no ${var,,}.
 # Scratch: a folder under $FIRE_CHECK_SCRATCH if set (left for the caller),
@@ -214,5 +223,21 @@ else
   notok "tree: status changed while the checks ran (a child wrote into the tree)"
 fi
 
-if [ "$fails" -eq 0 ]; then echo "SUMMARY: all $checks checks OK for ${head:0:7}"; exit 0
-else echo "SUMMARY: $fails NOT OK of $checks for ${head:0:7}"; exit 1; fi
+# ---- k. provenance: the commit the SUMMARY names is the bytes the checks read
+# (brief 12-27). st0 was read before any check ran; it compares every tracked
+# file on disk with HEAD's blob and lists untracked names, so an empty st0 is
+# the measurement that the disk the checks read is HEAD byte for byte.
+grade() { if [ "$1" = "UNREADABLE" ]; then echo UNGRADED; elif [ -z "$1" ]; then echo CLEAN; else echo DIVERGED; fi; }
+if [ "$(grade '?? planted')" != DIVERGED ] || [ "$(grade '')" != CLEAN ]; then
+  notok "provenance: the grader's control failed (a planted status line read $(grade '?? planted'), an empty one read $(grade ''))"; named="the working tree (grader control failed; HEAD is ${head:0:7})"
+elif [ "$(grade "$st0")" = UNGRADED ]; then
+  notok "provenance: UNGRADED, git status could not be read at the start, so which commit the figures above belong to is unknown (HEAD is ${head:0:7})"; named="the working tree (UNGRADED against ${head:0:7})"
+elif [ "$(grade "$st0")" = CLEAN ]; then
+  ok "provenance: CLEAN, 0 modified tracked and 0 untracked paths at the start, so every byte the checks read is ${head:0:7}'s (control: a planted status line reads DIVERGED)"; named="${head:0:7}"
+else
+  pn=$(printf '%s\n' "$st0" | grep -c .)
+  notok "provenance: DIVERGED, $pn path(s) differ from ${head:0:7} at the start ($(printf '%s\n' "$st0" | head -3 | sed 's/^ *//' | tr '\n' ';')) so the figures above are the disk's, not that commit's"; named="the working tree (DIVERGED from ${head:0:7} in $pn path(s))"
+fi
+
+if [ "$fails" -eq 0 ]; then echo "SUMMARY: all $checks checks OK for $named"; exit 0
+else echo "SUMMARY: $fails NOT OK of $checks for $named"; exit 1; fi
