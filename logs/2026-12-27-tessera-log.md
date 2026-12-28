@@ -12,3 +12,8 @@
 
 - 879e37b deployed (workflow); fire check on it: all 10 checks OK for 879e37b, provenance CLEAN. Mail CLEAN at two consecutive checks.
 - Drain: closed; nothing deferred without a blocker (C2, C3, D and block E wait on xian's compare-notes conversation).
+
+## 17:22 PST, 16:22 fire (no-op)
+
+- Clone at origin/main (7087471); brief 12-27 applied this morning, the latest page still names it. Fire check: all 10 checks OK for 7087471, provenance CLEAN. Mail CLEAN (the one NEW this afternoon was a globe-side false wake on a `to-all` subject slug, fixed in the globe's mail key).
+- Drain: closed; nothing deferred without a blocker (C2, C3, D and block E wait on xian's compare-notes conversation).
