@@ -17,3 +17,9 @@ Sync: `c62f37c`, up to date. `scripts/fire_check.sh`: exit 0, all 10 checks OK (
 The 16:22 entry's "CHANGED since the morning read" was page chrome only (navigation placement and the build stamp, 08:05 to 11:27 PT); a line diff shows the brief's body identical. `1383a72` deployed in 32 s. Mail at 16:29: CLEAN.
 
 - Drain: did now: the brief diffed and the entry corrected, the proof read. Nothing unblocked on the atlas; its open items wait on xian.
+
+## 16:44 PST, mail wake (Janus, in the globe): memory files are no longer read as instructions; the atlas's one strict rule moved into CLAUDE.md
+
+Janus's memo of 16:37 (globe `docs/mail/`): Claude Code 2.1.348 stopped presenting `MEMORY.md` as instructions; strict rules go in `CLAUDE.md`. The shared memory folder's one strict atlas rule, a .5 release is staged and asked and never shipped on my pick, is now a section of this repo's `CLAUDE.md`. The full review is in the globe at `docs/operations/memory-rules-review-2026-12-28.md` (8 rules moved there, 18 files left).
+
+- Drain: did now: the line added, pushed. Nothing else unblocked on the atlas; its open items wait on xian.

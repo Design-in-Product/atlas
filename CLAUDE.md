@@ -41,3 +41,7 @@ Shared with the globe: the LaunchAgent `com.xian.tessera-cycle` fires 10:22 and 
 ---
 
 *Written 2026-12-10 (scout report A2) by Tessera. xian owns the mandate; Tessera owns the footing, the log and the handoff.*
+
+## Strict rule (moved out of memory 2026-12-28; Claude Code 2.1.348 no longer reads memory as instructions)
+
+- **A .5 release is staged and asked, never shipped on Tessera's pick** (xian's goes on 2026-12-10, 12-14, 12-20, 12-21 each answered a stage; 9.6.6 shipped on his "ship it" in chat). A relayed yes can repeat an earlier go; what still waits for his word is listed in `docs/handoff-tessera-2026-12-10.md`.
